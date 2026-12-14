@@ -21,3 +21,14 @@ parameters:
       en_US: "Absolute path to the file."
       zh_Hans: "文件的绝对路径。"
     llm_description: "The absolute file path to inspect."
+  - name: fields
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Property Fields
+      zh_Hans: 属性字段列表
+    human_description:
+      en_US: "Optional comma-separated media/document/text/3D/frontmatter fields."
+      zh_Hans: "可选的媒体、文档、文本、3D 或 Frontmatter 属性字段。"
+    llm_description: "Optional comma-separated fields such as width, height, aspect_ratio, duration, bitrate, frame_rate, page_count, char_count, line_count, model3d_details, frontmatter."

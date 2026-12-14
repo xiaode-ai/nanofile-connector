@@ -1,0 +1,67 @@
+identity:
+  name: set_item_properties
+  author: NanoFile Team
+  label:
+    en_US: Set Item Properties
+    zh_Hans: 修改项目属性
+description:
+  human:
+    en_US: "Modify writable properties (is_readonly, is_hidden, tags, shortcut_target) for a file or folder."
+    zh_Hans: "修改文件或目录的可写属性（只读、隐藏、标签、快捷方式目标）。"
+  llm: "Update writable item attributes (is_readonly, is_hidden, tags, shortcut_target) independently or together within allowed directories."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Target Path
+      zh_Hans: 目标路径
+    human_description:
+      en_US: "Absolute path to the file or directory."
+      zh_Hans: "文件或目录的绝对路径。"
+    llm_description: "The absolute target path to update."
+  - name: is_readonly
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: Read-only
+      zh_Hans: 只读属性
+    human_description:
+      en_US: "Set or clear read-only attribute."
+      zh_Hans: "设置或取消只读权限。"
+    llm_description: "Optional boolean to set or clear read-only permission."
+  - name: is_hidden
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: Hidden
+      zh_Hans: 隐藏属性
+    human_description:
+      en_US: "Set or clear hidden attribute."
+      zh_Hans: "设置或取消隐藏属性。"
+    llm_description: "Optional boolean to set or clear the hidden flag."
+  - name: tags
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Tags
+      zh_Hans: 标签列表
+    human_description:
+      en_US: "Comma-separated custom tags to replace existing tags."
+      zh_Hans: "要设置的自定义标签列表。"
+    llm_description: "Optional array of custom tag strings."
+  - name: shortcut_target
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Shortcut Target
+      zh_Hans: 快捷方式目标
+    human_description:
+      en_US: "New target path for a .lnk shortcut file."
+      zh_Hans: "快捷方式 (.lnk) 的新目标路径。"
+    llm_description: "Optional new target path for a .lnk shortcut."

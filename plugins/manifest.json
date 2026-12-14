@@ -50,7 +50,7 @@
     {
       "id": "metadata",
       "name": "Metadata & Recursive Size",
-      "tools": 2,
+      "tools": 4,
       "skill": "../skills/metadata/SKILL.md"
     },
     {
@@ -66,7 +66,7 @@
       "skill": "../skills/favorites/SKILL.md"
     }
   ],
-  "toolCount": 27,
+  "toolCount": 29,
   "pluginIntegrations": {
     "smithery_mcp": "../smithery.yaml",
     "antigravity_claude": "../plugin.json",

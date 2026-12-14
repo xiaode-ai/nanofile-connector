@@ -35,7 +35,11 @@ description: Universal item search and lifecycle operations (move, copy, rename,
   "scope": "common", // "common" (常用，默认) | "global" (全局全盘) | "directory" (目录)
   "directory_path": "D:\\Work", // 当 scope 为 "directory" 时提供
   "mode": "auto", // "auto" (自适应) | "turbo" (极速) | "realtime" (实时)
-  "max_results": 50
+  "min_size": 1024, // 可选，最小字节数过滤
+  "max_size": 10485760, // 可选，最大字节数过滤
+  "offset": 0, // 可选，分页偏移量
+  "max_results": 50,
+  "fields": ["accessed_at", "is_hidden", "tags"] // 可选，附加任意属性字段或传 ["all"]
 }
 ```
 

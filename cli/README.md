@@ -54,7 +54,8 @@
 | `nf rename`  | -               | 重命名文件或目录         | `nf rename "D:\old.txt" "D:\new.txt"`            |
 | `nf trash`   | -               | 安全移入 Windows 回收站  | `nf trash "D:\temp.log"`                         |
 | `nf rm`      | `nf delete`     | 移入 Windows 回收站      | `nf rm "D:\junk.tmp"`                            |
-| `nf meta`    | `nf metadata`   | 获取物理属性与媒体元数据 | `nf meta "D:\video.mp4" --media --json`          |
+| `nf meta`    | `nf metadata`   | 统一或按字段获取属性元数据 | `nf meta "D:\video.mp4" --media --json`          |
+| `nf prop`    | `nf props`      | 独立单字段读取或属性修改 | `nf prop get "D:\a.txt" accessed_at --json`      |
 | `nf tag`     | `nf tags`       | 标签管理（增删改查）     | `nf tag set "D:\file.txt" "Work" "Important"`    |
 | `nf fav`     | `nf favorites`  | 收藏夹与快速访问管理     | `nf fav list` / `nf fav add "D:\Work"`           |
 | `nf app`     | `nf apps`       | 已安装应用检索与启动     | `nf app list "notepad"` / `nf app run "notepad"` |
@@ -101,8 +102,13 @@ nf ls "D:\Projects" --limit 30 --recursive
 ### 3.3 元数据与多媒体探针
 
 ```bash
-# 获取文件常规文件系统属性
-nf meta "D:\document.docx"
+# 获取文件全量统一属性或按字段组合裁剪
+nf meta "D:\document.docx" --json
+nf meta "D:\document.docx" --fields accessed_at,is_hidden,tags --json
+
+# 独立查询单个属性字段或修改可写属性
+nf prop get "D:\model.obj" model3d_vertex_count --json
+nf prop set "D:\draft.txt" --hidden true --readonly false --json
 
 # 获取音视频与多媒体深度元数据（JSON 格式）
 nf meta "D:\music.mp3" --media --json

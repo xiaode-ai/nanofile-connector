@@ -6,7 +6,9 @@ When assisting with local file management, lightning filesystem search, or tag o
    - `search_items`: Fast search across drives for files, folders, or both.
    - `read_file_content`: Safe text file inspection.
    - `write_file_content`: Atomic file writing.
-   - `get_item_metadata`: Comprehensive metadata and recursive directory size.
+   - `get_item_metadata`: Unified property reader (supports `fields` selection and `include_dir_stats`).
+   - `get_item_property`: Independent single-field property reader for any item attribute.
+   - `set_item_properties`: Safe attribute writer (`is_readonly`, `is_hidden`, `tags`, `shortcut_target`).
 2. Delete operations are performed with `operate_item` and `operation: "recycle"` (or CLI `nf trash`), which moves items safely to the Windows Recycle Bin (restorable). Permanent delete is not supported — never claim otherwise.
 3. Safety:
    - Writes to system-critical directories (`C:\Windows`, Startup folder) are blocked at the native engine level.

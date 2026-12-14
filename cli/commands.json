@@ -37,6 +37,21 @@
           "type": "integer"
         },
         {
+          "name": "--min-size",
+          "description": "Minimum file size in bytes",
+          "type": "integer"
+        },
+        {
+          "name": "--max-size",
+          "description": "Maximum file size in bytes",
+          "type": "integer"
+        },
+        {
+          "name": "--fields",
+          "description": "Comma-separated extra property fields (or 'all') to attach",
+          "type": "string"
+        },
+        {
           "name": "--json",
           "description": "Output structured JSON format",
           "type": "boolean"
@@ -97,9 +112,24 @@
           "type": "boolean"
         },
         {
+          "name": "--hidden",
+          "description": "Include hidden files and folders",
+          "type": "boolean"
+        },
+        {
+          "name": "--offset",
+          "description": "Paging offset",
+          "type": "integer"
+        },
+        {
           "name": "--limit",
           "description": "Maximum items to list",
           "type": "integer"
+        },
+        {
+          "name": "--fields",
+          "description": "Comma-separated extra property fields (or 'all') to attach",
+          "type": "string"
         },
         {
           "name": "--json",
@@ -196,12 +226,60 @@
     {
       "name": "meta",
       "alias": "metadata",
-      "description": "Retrieve file system attributes or deep media metadata",
+      "description": "Retrieve unified or selective file/media/3D/document metadata",
       "options": [
         {
           "name": "--media",
-          "description": "Extract multimedia metadata (audio/video/lines)",
+          "description": "Extract multimedia, 3D, document and text metadata",
           "type": "boolean"
+        },
+        {
+          "name": "--field",
+          "description": "Fetch a single specific property field independently",
+          "type": "string"
+        },
+        {
+          "name": "--fields",
+          "description": "Comma-separated list of fields or group aliases",
+          "type": "string"
+        },
+        {
+          "name": "--no-dir-stats",
+          "description": "Skip recursive directory size and count calculation",
+          "type": "boolean"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "prop",
+      "alias": "props",
+      "description": "Inspect or update individual or unified item properties",
+      "subcommands": ["get", "all", "set"],
+      "options": [
+        {
+          "name": "--readonly",
+          "description": "Set or clear read-only permission (true/false)",
+          "type": "boolean"
+        },
+        {
+          "name": "--hidden",
+          "description": "Set or clear hidden attribute (true/false)",
+          "type": "boolean"
+        },
+        {
+          "name": "--tags",
+          "description": "Comma-separated tags to set",
+          "type": "string"
+        },
+        {
+          "name": "--shortcut-target",
+          "description": "Target path for .lnk shortcut",
+          "type": "string"
         },
         {
           "name": "--json",

@@ -68,7 +68,7 @@ _返回示例_：
 
 ### 5. `set_item_tags`
 
-为指定项目设置或更新标签列表。
+为指定项目设置或更新标签列表。（若需同时修改 `is_readonly`、`is_hidden` 或 `shortcut_target` 等属性，可直接调用 [`skills/metadata`](../metadata/SKILL.md) 的 `set_item_properties`。）
 
 ```json
 {

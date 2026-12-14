@@ -30,7 +30,9 @@ tools:
   - tools/set_item_tags.yaml
   - tools/remove_item_tags.yaml
   - tools/get_item_metadata.yaml
+  - tools/get_item_property.yaml
   - tools/get_media_metadata.yaml
+  - tools/set_item_properties.yaml
   - tools/search_apps.yaml
   - tools/launch_app.yaml
   - tools/uninstall_app.yaml

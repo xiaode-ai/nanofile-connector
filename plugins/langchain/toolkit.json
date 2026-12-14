@@ -22,7 +22,12 @@
     },
     {
       "name": "MetadataToolkit",
-      "tools": ["get_item_metadata", "get_media_metadata"]
+      "tools": [
+        "get_item_metadata",
+        "get_item_property",
+        "get_media_metadata",
+        "set_item_properties"
+      ]
     },
     {
       "name": "AssociationsToolkit",

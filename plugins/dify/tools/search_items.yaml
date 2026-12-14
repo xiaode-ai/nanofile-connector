@@ -130,3 +130,36 @@ parameters:
       en_US: "Maximum number of items to return. Defaults to 50."
       zh_Hans: "返回的最大条目数，默认 50。"
     llm_description: "Maximum number of items to return. Defaults to 50."
+  - name: min_size
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Min Size (Bytes)
+      zh_Hans: 最小字节数
+    human_description:
+      en_US: "Optional minimum file size filter in bytes."
+      zh_Hans: "可选的文件最小体积过滤（字节）。"
+    llm_description: "Optional inclusive minimum size in bytes."
+  - name: max_size
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Max Size (Bytes)
+      zh_Hans: 最大字节数
+    human_description:
+      en_US: "Optional maximum file size filter in bytes."
+      zh_Hans: "可选的文件最大体积过滤（字节）。"
+    llm_description: "Optional inclusive maximum size in bytes."
+  - name: fields
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Property Fields
+      zh_Hans: 附带属性字段
+    human_description:
+      en_US: "Optional comma-separated extra property fields (or 'all') for each hit."
+      zh_Hans: "可选为每条结果附带额外属性字段（或传 all）。"
+    llm_description: "Optional comma-separated property fields to attach to each search result."

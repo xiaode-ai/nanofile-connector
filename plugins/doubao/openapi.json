@@ -72,6 +72,29 @@
                   "max_results": {
                     "type": "integer",
                     "description": "最大返回条数，0 或不传表示不截断"
+                  },
+                  "min_size": {
+                    "type": "integer",
+                    "description": "可选文件最小体积过滤（字节，含边界）"
+                  },
+                  "max_size": {
+                    "type": "integer",
+                    "description": "可选文件最大体积过滤（字节，含边界）"
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "description": "分页起始偏移量（默认 0）"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "可选为每条命中结果附带额外属性字段（或传 ['all']）"
+                  },
+                  "include_dir_stats": {
+                    "type": "boolean",
+                    "description": "当 fields 包含目录统计时是否递归计算（检索场景默认 false）"
                   }
                 }
               }
@@ -202,6 +225,29 @@
                   "show_hidden": {
                     "type": "boolean",
                     "description": "是否包含隐藏文件"
+                  },
+                  "recursive": {
+                    "type": "boolean",
+                    "description": "是否递归遍历子目录（默认 false）"
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "description": "分页起始偏移量（默认 0）"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "description": "最大返回条目数"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "可选为每条目录项附带额外属性字段（或传 ['all']）"
+                  },
+                  "include_dir_stats": {
+                    "type": "boolean",
+                    "description": "当 fields 包含目录统计时是否递归计算（默认 false）"
                   }
                 }
               }
@@ -268,6 +314,17 @@
                   "path": {
                     "type": "string",
                     "description": "目标文件或文件夹绝对路径"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "可选按需返回的属性字段列表或分组别名（省略时返回全量适用属性）"
+                  },
+                  "include_dir_stats": {
+                    "type": "boolean",
+                    "description": "目录是否递归计算总大小与条目数（默认 true）"
                   }
                 }
               }
@@ -277,6 +334,151 @@
         "responses": {
           "200": {
             "description": "元数据信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metadata/property": {
+      "post": {
+        "operationId": "get_item_property",
+        "summary": "独立读取单个属性字段",
+        "description": "按精确字段名独立获取访问时间、隐藏属性、云盘占用、快捷方式、媒体、3D 模型几何或 Frontmatter 等单项属性。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "field"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "目标文件或文件夹绝对路径"
+                  },
+                  "field": {
+                    "type": "string",
+                    "description": "要独立查询的属性字段名"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "单项属性值",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metadata/set": {
+      "post": {
+        "operationId": "set_item_properties",
+        "summary": "修改项目可写属性",
+        "description": "在安全目录内独立或批量更新只读、隐藏、标签或快捷方式目标属性。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "目标文件或文件夹绝对路径"
+                  },
+                  "is_readonly": {
+                    "type": "boolean",
+                    "description": "设置或清除只读属性"
+                  },
+                  "is_hidden": {
+                    "type": "boolean",
+                    "description": "设置或清除隐藏属性"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "替换项目的自定义标签"
+                  },
+                  "shortcut_target": {
+                    "type": "string",
+                    "description": "修改 .lnk 快捷方式的目标路径"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "属性更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metadata/media": {
+      "post": {
+        "operationId": "get_media_metadata",
+        "summary": "获取媒体、文档、文本、3D 与 Frontmatter 扩展属性",
+        "description": "读取音视频宽高比/分辨率/时长/码率/帧率、办公文档页数/字数、文本行数、3D 模型几何统计与 Markdown Frontmatter，支持 fields 裁剪。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "目标文件绝对路径"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "可选指定返回的媒体/文档/文本/3D/Frontmatter 字段列表"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "媒体与扩展元数据",
             "content": {
               "application/json": {
                 "schema": {

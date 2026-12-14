@@ -21,3 +21,26 @@ parameters:
       en_US: "Absolute path to the file or directory."
       zh_Hans: "文件或目录的绝对路径。"
     llm_description: "The absolute target path to inspect."
+  - name: fields
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Property Fields
+      zh_Hans: 属性字段列表
+    human_description:
+      en_US: "Optional comma-separated property fields or group aliases (e.g. accessed_at,is_hidden,tags,cloud_state). Leave empty for all properties."
+      zh_Hans: "可选的逗号分隔属性字段或分组别名，留空返回全部适用属性。"
+    llm_description: "Optional comma-separated property fields or group names (basic, flags, timestamps, dir_stats, tags, cloud, shortcut, media, text, model3d, frontmatter, app, all)."
+  - name: include_dir_stats
+    type: boolean
+    required: false
+    form: llm
+    default: true
+    label:
+      en_US: Include Directory Stats
+      zh_Hans: 统计目录大小与条目数
+    human_description:
+      en_US: "Whether to recursively compute folder size and item counts."
+      zh_Hans: "是否递归计算文件夹总大小与条目数。"
+    llm_description: "Set to false for fast non-recursive folder metadata checks."

@@ -4,7 +4,7 @@
   "title": "NanoFile MCP Tools Specification",
   "tools": [
     {
-      "description": "Unified high-performance item search across files and directories. Supports item_type ('all', 'file', 'folder'), extension filters, scopes, and modes.",
+      "description": "Unified high-performance item search across files and directories. Supports item_type ('all', 'file', 'folder'), extension filters, size bounds, paging, scopes, modes, and optional property fields.",
       "inputSchema": {
         "properties": {
           "directory_path": {
@@ -17,6 +17,17 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "fields": {
+            "description": "Optional extra property fields (or 'all') to attach to each matched item.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include_dir_stats": {
+            "description": "Whether directory stats are computed when 'fields' requests them (default false during search).",
+            "type": "boolean"
           },
           "item_type": {
             "description": "Item type filter: 'all' (files and folders, default), 'file' (only files), or 'folder' (only folders).",
@@ -31,6 +42,14 @@
             "description": "Maximum number of items to return. Defaults to 0 or omitted for unlimited results (no truncation).",
             "type": "integer"
           },
+          "max_size": {
+            "description": "Maximum file size in bytes (inclusive).",
+            "type": "integer"
+          },
+          "min_size": {
+            "description": "Minimum file size in bytes (inclusive).",
+            "type": "integer"
+          },
           "mode": {
             "description": "Search mode: 'turbo' (in-memory fast index), 'realtime' (live disk scan), or 'auto' (follow application state). Defaults to 'auto'.",
             "enum": [
@@ -39,6 +58,10 @@
               "realtime"
             ],
             "type": "string"
+          },
+          "offset": {
+            "description": "Pagination offset (default 0).",
+            "type": "integer"
           },
           "query": {
             "description": "The search keyword or name fragment",
@@ -224,16 +247,39 @@
       "name": "set_file_default_app"
     },
     {
-      "description": "List the direct contents of a folder with size and type info.",
+      "description": "List contents of a folder with size, type info, optional recursion, paging, hidden-item control, and optional property fields.",
       "inputSchema": {
         "properties": {
+          "fields": {
+            "description": "Optional list of extra property fields (or 'all') to attach to each item.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include_dir_stats": {
+            "description": "Whether directory stats are computed when 'fields' requests them (default false during listing).",
+            "type": "boolean"
+          },
           "include_hidden": {
             "description": "Whether to list hidden items (default false)",
             "type": "boolean"
           },
+          "limit": {
+            "description": "Maximum number of items to return",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Pagination offset (default 0)",
+            "type": "integer"
+          },
           "path": {
             "description": "Absolute directory path",
             "type": "string"
+          },
+          "recursive": {
+            "description": "Whether to recursively list subdirectories (default false)",
+            "type": "boolean"
           }
         },
         "required": [
@@ -412,11 +458,22 @@
       "name": "remove_item_tags"
     },
     {
-      "description": "Get file or folder metadata including size, permissions, timestamps, and item/file count for directories.",
+      "description": "Unified attribute reader for a file or folder. Returns all applicable properties by default (identity, flags, timestamps, directory stats, tags, cloud status, occupied size, shortcut, media, text metrics, 3D model geometry, document frontmatter, and app details) or a requested subset via 'fields'.",
       "inputSchema": {
         "properties": {
+          "fields": {
+            "description": "Optional list of individual property fields or group aliases ('all', 'basic', 'flags', 'timestamps', 'dir_stats', 'tags', 'cloud', 'shortcut', 'media', 'text', 'model3d', 'frontmatter', 'app'). Omit for all applicable properties.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include_dir_stats": {
+            "description": "Whether to recursively compute folder size and item counts (default true). Set false for fast non-recursive folder checks.",
+            "type": "boolean"
+          },
           "path": {
-            "description": "Absolute path to the item",
+            "description": "Absolute path to the file or folder",
             "type": "string"
           }
         },
@@ -428,9 +485,82 @@
       "name": "get_item_metadata"
     },
     {
-      "description": "Get detailed inspection info for media or documents (extension, lines/chars for text).",
+      "description": "Read a single specific property field independently for a file or folder without triggering unrelated scans or recursive directory walks.",
       "inputSchema": {
         "properties": {
+          "field": {
+            "description": "Exact property field name to read independently.",
+            "enum": [
+              "name",
+              "path",
+              "location",
+              "extension",
+              "item_type",
+              "is_dir",
+              "is_file",
+              "is_symlink",
+              "is_app",
+              "size_bytes",
+              "is_readonly",
+              "is_hidden",
+              "is_system",
+              "is_archive",
+              "created_at",
+              "modified_at",
+              "accessed_at",
+              "item_count",
+              "file_count",
+              "dir_count",
+              "tags",
+              "is_cloud_item",
+              "cloud_state",
+              "occupied_size",
+              "shortcut",
+              "shortcut_target",
+              "media_details",
+              "width",
+              "height",
+              "aspect_ratio",
+              "duration",
+              "bitrate",
+              "frame_rate",
+              "page_count",
+              "char_count",
+              "line_count",
+              "text_details",
+              "model3d_details",
+              "model3d_dimensions",
+              "model3d_vertex_count",
+              "model3d_triangle_count",
+              "frontmatter",
+              "app_info"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Absolute path to the file or folder",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "field"
+        ],
+        "type": "object"
+      },
+      "name": "get_item_property"
+    },
+    {
+      "description": "Inspect media, document, text metrics, 3D model geometry, and frontmatter properties for a file, with optional 'fields' filtering.",
+      "inputSchema": {
+        "properties": {
+          "fields": {
+            "description": "Optional list of specific media/document/text/3D/frontmatter property fields to return.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "path": {
             "description": "Absolute path to the file",
             "type": "string"
@@ -442,6 +572,41 @@
         "type": "object"
       },
       "name": "get_media_metadata"
+    },
+    {
+      "description": "Modify writable item attributes (is_readonly, is_hidden, tags, or shortcut_target) independently or together within allowed user directories.",
+      "inputSchema": {
+        "properties": {
+          "is_hidden": {
+            "description": "Set or clear the hidden attribute",
+            "type": "boolean"
+          },
+          "is_readonly": {
+            "description": "Set or clear the read-only permission",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Absolute path to the file or folder",
+            "type": "string"
+          },
+          "shortcut_target": {
+            "description": "Update target path for a .lnk shortcut file",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Replace custom tags assigned to this item",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "set_item_properties"
     },
     {
       "description": "Search exclusively within the installed applications list by application name keyword or publisher.",

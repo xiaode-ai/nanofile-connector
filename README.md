@@ -18,7 +18,7 @@
 本项目是 **NanoFile** 官方开源的 **四位一体 AI Agent 连接器与扩展仓库 (NanoFile Connector)**：
 
 1. **Agent 插件生态 (Plugins & Extensions)**：面向主流 IDE、低代码平台、开放生态的开箱即用插件（Dify、Coze/豆包、Claude、Codex、Cursor、Trae、LangChain 等）；
-2. **MCP 服务协议 (Model Context Protocol)**：面向标准 AI 客户端的标准机器通讯协议规范与全量 27 工具 JSON Schema；
+2. **MCP 服务协议 (Model Context Protocol)**：面向标准 AI 客户端的标准机器通讯协议规范与全量 29 工具 JSON Schema；
 3. **原生命令行交互层 (Native CLI - `nf`)**：预编译全原生单文件命令行工具（约 330 KB），为终端与子进程提供即时极速调度；
 4. **AI 技能指南 (Agent Skills)**：面向大模型自然语言决策、高情商执行的 7 大核心领域操作指南。
 
@@ -38,7 +38,7 @@ nanofile-connector/
 │   ├── trae/                 # 字节跳动 Trae 智能 IDE 规则插件
 │   └── langchain/toolkit.json # LangChain / LlamaIndex / CrewAI 工具包集成声明
 ├── mcp/                      # 🤖 2. 机器协议层 (MCP Server Protocol Specification)
-│   ├── schema.json           # 27 个工具的标准 JSON Schema（供各大 MCP Registry / 插件市场自动索引）
+│   ├── schema.json           # 29 个工具的标准 JSON Schema（供各大 MCP Registry / 插件市场自动索引）
 │   └── config.example.json   # Claude Desktop / Cursor / Cline / Windsurf 接入范例
 ├── cli/                      # ⚡ 3. 命令行交互层 (Native CLI Specification & Tools)
 │   ├── nf.exe                # 预编译轻量原生 CLI 工具 (约 330 KB)
@@ -50,7 +50,7 @@ nanofile-connector/
 │   ├── files/SKILL.md        # 2. 文件读写 (文件专用检索、文本读写、打开方式读取与设定)
 │   ├── folders/SKILL.md      # 3. 文件夹读写 (目录专用检索、遍历、新建、打开方式读取与设定)
 │   ├── tags/SKILL.md         # 4. 标签读写 (标签库维护、多标签读写与关联管理)
-│   ├── metadata/SKILL.md     # 5. 元数据读取 (属性读取、文件夹递归总大小与数量统计)
+│   ├── metadata/SKILL.md     # 5. 属性读写 (统一全量/单字段属性读取、媒体/3D/文档解析与属性修改)
 │   ├── apps/SKILL.md         # 6. 应用程序读写 (已安装应用检索、安全带参启动、卸载唤起)
 │   └── favorites/SKILL.md    # 7. 收藏夹读写 (快速访问书签获取、添加、移除)
 ├── .claude-plugin/           # 📦 Claude Code 官方插件与市场规范
@@ -80,11 +80,11 @@ nanofile-connector/
 | **Cursor / Windsurf / Copilot**          | IDE 提示词规则与 Agent 上下文规约   | [`plugins/cursor/.cursorrules`](plugins/cursor/.cursorrules)           | 直接将 `.cursorrules` 复制到项目根目录下，代码 Agent 即刻具备调用 NanoFile 的感知 |
 | **Claude / Antigravity Plugins**         | 官方 Agent Plugin 标准清单          | [`plugin.json`](plugin.json)                                           | 声明工具列表、技能路径与 MCP 服务关联，宿主自动装载                               |
 | **LangChain / LlamaIndex / CrewAI**      | Agent Toolkit 架构清单              | [`plugins/langchain/toolkit.json`](plugins/langchain/toolkit.json)     | Python/TS 开发者依据参数快速实例化 `NanoFileToolkit`                              |
-| **通用 MCP 客户端 / Registry**           | 官方 JSON Schema 协议定义           | [`mcp/schema.json`](mcp/schema.json)                                   | 各大 AI 框架与客户端一键导入 27 个标准工具参数定义与校验规则                      |
+| **通用 MCP 客户端 / Registry**           | 官方 JSON Schema 协议定义           | [`mcp/schema.json`](mcp/schema.json)                                   | 各大 AI 框架与客户端一键导入 29 个标准工具参数定义与校验规则                      |
 
 ---
 
-### 🛠️ 7 大核心能力速查 (27 个标准 MCP Tools)
+### 🛠️ 7 大核心能力速查 (29 个标准 MCP Tools)
 
 |   #   | 能力分类         | 专项子技能                                      | 核心职能与代表工具                                                                                                    | 工具数 |
 | :---: | :--------------- | :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :----: |
@@ -92,7 +92,7 @@ nanofile-connector/
 | **2** | **文件读写**     | [`skills/files`](skills/files/SKILL.md)         | `read_file_content`; `write_file_content`; `open_file`; `get_file_default_app`; `set_file_default_app`                |   5    |
 | **3** | **文件夹读写**   | [`skills/folders`](skills/folders/SKILL.md)     | `list_folder_contents`; `create_folder`; `open_folder`; `get_folder_default_app`; `set_folder_default_app`            |   5    |
 | **4** | **标签读写**     | [`skills/tags`](skills/tags/SKILL.md)           | `list_all_tags`; `delete_tag`; `rename_tag`; `get_item_tags`; `set_item_tags`; `remove_item_tags`                     |   6    |
-| **5** | **元数据读取**   | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata` (含文件夹递归总大小与条目数量统计); `get_media_metadata`                                          |   2    |
+| **5** | **属性读写**     | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata`; `get_item_property`; `get_media_metadata`; `set_item_properties`                                 |   4    |
 | **6** | **应用程序读写** | [`skills/apps`](skills/apps/SKILL.md)           | `search_apps`; `launch_app`; `uninstall_app`                                                                          |   3    |
 | **7** | **收藏夹读写**   | [`skills/favorites`](skills/favorites/SKILL.md) | `get_favorites`; `add_favorite`; `remove_favorite`                                                                    |   3    |
 
@@ -250,7 +250,7 @@ node scripts/bump_version.mjs "feat: your commit message"
 ### 🌟 Four-Tier Architecture
 
 1. **Plugin Ecosystem (`plugins/`)**: Ready-to-use plugins for Cursor rules, Dify toolsets, Doubao/Coze OpenAPI specifications, Trae, and LangChain toolkits.
-2. **Machine Protocol (`mcp/`)**: Full JSON Schema (`schema.json`) with 27 standard tools for automatic indexing by MCP Registries.
+2. **Machine Protocol (`mcp/`)**: Full JSON Schema (`schema.json`) with 29 standard tools for automatic indexing by MCP Registries.
 3. **Native CLI (`cli/`)**: Standalone native Windows CLI binary ([`cli/nf.exe`](cli/nf.exe) / [`cli/nanofile-cli.exe`](cli/nanofile-cli.exe), ~330 KB) for terminal and sub-process execution without interpreter/runtime dependencies (the NanoFile desktop app is still required at runtime).
 4. **Cognitive Skills (`skills/`)**: Natural language guidelines to help LLMs select optimal search modes and safe filesystem actions.
 

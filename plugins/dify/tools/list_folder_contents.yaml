@@ -33,3 +33,26 @@ parameters:
       en_US: "Whether to include hidden items. Defaults to false."
       zh_Hans: "是否包含隐藏项目，默认不包含。"
     llm_description: "Set to true to include hidden items. Defaults to false."
+  - name: recursive
+    type: boolean
+    required: false
+    form: llm
+    default: false
+    label:
+      en_US: Recursive
+      zh_Hans: 递归遍历
+    human_description:
+      en_US: "Whether to recursively list subdirectories."
+      zh_Hans: "是否递归遍历子目录。"
+    llm_description: "Set to true to list subdirectories recursively."
+  - name: fields
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Property Fields
+      zh_Hans: 附带属性字段
+    human_description:
+      en_US: "Optional comma-separated extra property fields (or 'all') for each entry."
+      zh_Hans: "可选为每条返回附带的属性字段（或传 all）。"
+    llm_description: "Optional comma-separated property fields to attach to each entry."

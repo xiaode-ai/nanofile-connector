@@ -19,12 +19,16 @@ description: Dedicated directory search, folder contents traversal, recursive fo
 
 ### 2. `list_folder_contents`
 
-列出目录的直接子项目，返回名称、绝对路径、是否为文件夹及文件大小。
+列出目录的子项目（支持真实隐藏属性过滤、递归、分页及附加任意属性字段），默认返回名称、绝对路径、是否为文件夹及文件大小；传入 `fields` 时按需附带对应属性。
 
 ```json
 {
   "path": "D:\\Projects",
-  "include_hidden": false
+  "include_hidden": false,
+  "recursive": false,
+  "offset": 0,
+  "limit": 50,
+  "fields": ["accessed_at", "is_hidden", "tags"]
 }
 ```
 

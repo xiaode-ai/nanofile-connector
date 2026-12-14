@@ -15,16 +15,16 @@ description: Connect your AI assistant to NanoFile for high-performance local fi
 
 ## 1. 7 大能力子技能结构
 
-NanoFile MCP 包含 27 个标准工具，检索能力全盘收拢于 `search_items`：
+NanoFile MCP 包含 29 个标准工具，检索能力全盘收拢于 `search_items`，属性读取与受控修改支持统一全量与单字段独立调用：
 
 ```
 nanofile-connector/
 ├── skills/
-│   ├── items/       # 1. 项目读写 (3 工具) - 全能检索 (支持文件/文件夹/扩展名) 与基础操作
+│   ├── items/       # 1. 项目读写 (3 工具) - 全能检索 (支持类型/扩展名/体积/属性字段) 与基础操作
 │   ├── files/       # 2. 文件读写 (5 工具) - 文本读写、打开方式与应用启动
 │   ├── folders/     # 3. 文件夹读写 (5 工具) - 层级遍历、递归创建、默认打开方式
 │   ├── tags/        # 4. 标签读写 (6 工具) - 标签列表管理、重命名、删除、单项标签绑定
-│   ├── metadata/    # 5. 元数据读取 (2 工具) - 属性、文件夹大小/项目数统计、文本度量
+│   ├── metadata/    # 5. 属性读写 (4 工具) - 统一全量属性、独立单字段查询、媒体/3D/文档解析与属性修改
 │   ├── apps/        # 6. 应用程序读写 (3 工具) - 系统应用枚举、安全启动、合规卸载
 │   └── favorites/   # 7. 收藏夹读写 (3 工具) - 快速访问与目录收藏管理
 ```
@@ -35,7 +35,7 @@ nanofile-connector/
 | **2** | **文件读写**     | [`skills/files`](skills/files/SKILL.md)         | `read_file_content`, `write_file_content`, `open_file`, `get_file_default_app`, `set_file_default_app`     |   5    |
 | **3** | **文件夹读写**   | [`skills/folders`](skills/folders/SKILL.md)     | `list_folder_contents`, `create_folder`, `get_folder_default_app`, `set_folder_default_app`, `open_folder` |   5    |
 | **4** | **标签读写**     | [`skills/tags`](skills/tags/SKILL.md)           | `list_all_tags`, `delete_tag`, `rename_tag`, `get_item_tags`, `set_item_tags`, `remove_item_tags`          |   6    |
-| **5** | **元数据读取**   | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata` (含文件夹递归大小及条目统计), `get_media_metadata`                                     |   2    |
+| **5** | **属性读写**     | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata`, `get_item_property`, `get_media_metadata`, `set_item_properties`                      |   4    |
 | **6** | **应用程序读写** | [`skills/apps`](skills/apps/SKILL.md)           | `search_apps`, `launch_app`, `uninstall_app`                                                               |   3    |
 | **7** | **收藏夹读写**   | [`skills/favorites`](skills/favorites/SKILL.md) | `get_favorites`, `add_favorite`, `remove_favorite`                                                         |   3    |
 
@@ -98,7 +98,7 @@ nf tools --json
 
 ---
 
-## 5. 全量工具速查 (27 个 Tools)
+## 5. 全量工具速查 (29 个 Tools)
 
 ### 1. 项目读写 (`skills/items`)
 
@@ -131,10 +131,12 @@ nf tools --json
 - `set_item_tags`：为指定项目设置或追加标签。
 - `remove_item_tags`：移除指定项目的标签。
 
-### 5. 元数据读取 (`skills/metadata`)
+### 5. 属性读写 (`skills/metadata`)
 
-- `get_item_metadata`：获取常规属性，文件夹自动递归统计总大小与条目数量。
-- `get_media_metadata`：提取文本代码行数与字符数分析。
+- `get_item_metadata`：统一属性接口，默认返回全部适用属性（支持 `fields` 按需筛选单字段/分组与 `include_dir_stats` 控制目录递归）。
+- `get_item_property`：独立单字段属性接口，按精确字段名直接获取任意单个属性（覆盖访问时间、隐藏/系统标志、标签、云盘状态与占用、快捷方式、媒体、3D 几何、Frontmatter 等）。
+- `get_media_metadata`：提取媒体、办公文档、文本度量、3D 模型几何与文档 Frontmatter 扩展属性（支持 `fields` 筛选）。
+- `set_item_properties`：修改可写属性（`is_readonly`、`is_hidden`、`tags`、`shortcut_target`）。
 
 ### 6. 应用程序读写 (`skills/apps`)
 
