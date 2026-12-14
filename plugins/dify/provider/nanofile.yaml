@@ -42,3 +42,17 @@ tools:
   - tools/get_favorites.yaml
   - tools/add_favorite.yaml
   - tools/remove_favorite.yaml
+  - tools/check_transfer_conflicts.yaml
+  - tools/read_document_content.yaml
+  - tools/get_media_subtitles.yaml
+  - tools/get_file_thumbnail.yaml
+  - tools/compress_items.yaml
+  - tools/extract_archives.yaml
+  - tools/add_to_archive.yaml
+  - tools/download_cloud_file.yaml
+  - tools/set_cloud_pin_state.yaml
+  - tools/get_cloud_stats.yaml
+  - tools/add_library_folder.yaml
+  - tools/remove_library_folder.yaml
+  - tools/get_associated_apps.yaml
+  - tools/get_shell_new_templates.yaml

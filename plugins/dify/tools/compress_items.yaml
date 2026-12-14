@@ -1,0 +1,34 @@
+identity:
+  name: compress_items
+  author: NanoFile Team
+  label:
+    en_US: Compress Items
+    zh_Hans: 打包压缩文件
+description:
+  human:
+    en_US: "Compress one or more files or folders into a .zip archive in a target directory."
+    zh_Hans: "打包压缩文件"
+  llm: "Compress one or more files or folders into a .zip archive in a target directory."
+parameters:
+  - name: sources
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Source Paths
+      zh_Hans: 源路径
+    human_description:
+      en_US: "Files or folders to archive."
+      zh_Hans: "需要打包的文件或目录。"
+    llm_description: "Array of source paths."
+  - name: dest_dir
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Destination Directory
+      zh_Hans: 输出目录
+    human_description:
+      en_US: "Destination directory for the .zip archive."
+      zh_Hans: "生成归档文件的目标目录。"
+    llm_description: "Destination directory path."

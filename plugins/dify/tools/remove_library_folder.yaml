@@ -1,0 +1,34 @@
+identity:
+  name: remove_library_folder
+  author: NanoFile Team
+  label:
+    en_US: Remove Library Folder
+    zh_Hans: 文件库移除目录
+description:
+  human:
+    en_US: "Remove a folder reference from a Windows library (.library-ms) without deleting files."
+    zh_Hans: "文件库移除目录"
+  llm: "Remove a folder reference from a Windows library (.library-ms) without deleting files."
+parameters:
+  - name: library_path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Library Path
+      zh_Hans: 文件库路径
+    human_description:
+      en_US: "Target .library-ms file path."
+      zh_Hans: "目标 .library-ms 文件库路径。"
+    llm_description: "Path to .library-ms file."
+  - name: folder_path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Folder Path
+      zh_Hans: 成员目录
+    human_description:
+      en_US: "Folder path to remove."
+      zh_Hans: "要移出引用的文件夹路径。"
+    llm_description: "Folder path to remove from library."

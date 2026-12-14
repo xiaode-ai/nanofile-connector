@@ -1,0 +1,34 @@
+identity:
+  name: extract_archives
+  author: NanoFile Team
+  label:
+    en_US: Extract Archives
+    zh_Hans: 批量解压压缩包
+description:
+  human:
+    en_US: "Extract archive files into subfolders under a destination directory."
+    zh_Hans: "批量解压压缩包"
+  llm: "Extract archive files into subfolders under a destination directory."
+parameters:
+  - name: sources
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Archive Paths
+      zh_Hans: 压缩包路径
+    human_description:
+      en_US: "Archive paths to extract."
+      zh_Hans: "待解压的归档路径列表。"
+    llm_description: "Array of archive file paths."
+  - name: dest_dir
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Destination Directory
+      zh_Hans: 解压目录
+    human_description:
+      en_US: "Target folder for extracted contents."
+      zh_Hans: "解压输出目录。"
+    llm_description: "Destination folder path."

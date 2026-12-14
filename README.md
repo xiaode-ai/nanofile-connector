@@ -46,13 +46,15 @@ nanofile-connector/
 │   ├── README.md             # 原生 CLI (nf) 完整使用指南与 Agent 调度指引
 │   └── commands.json         # 结构化命令清单与 JSON Schema 规范定义
 ├── skills/                   # 🧠 4. 智能认知层 (Modular Agent Skills Instructions)
-│   ├── items/SKILL.md        # 1. 项目读写 (通用搜索、复制、移动、重命名、删除)
-│   ├── files/SKILL.md        # 2. 文件读写 (文本读写、文档预览目录大纲抽取、打开方式管理)
-│   ├── folders/SKILL.md      # 3. 文件夹读写 (全位置发现、全目录/虚拟视图遍历、新建、打开方式读取与设定)
-│   ├── tags/SKILL.md         # 4. 标签读写 (标签库维护、多标签读写与关联管理)
-│   ├── metadata/SKILL.md     # 5. 属性读写 (统一全量/单字段属性读取、媒体/3D/文档解析与属性修改)
-│   ├── apps/SKILL.md         # 6. 应用程序读写 (已安装应用检索、安全带参启动、卸载唤起)
-│   └── favorites/SKILL.md    # 7. 收藏夹读写 (快速访问书签获取、添加、移除)
+│   ├── items/SKILL.md        # 1. 项目读写 (全能检索、移动/复制/重命名/回收站还原与删除、传输冲突预检)
+│   ├── files/SKILL.md        # 2. 文件读写 (多编码文本、文档正文、大纲目录、字幕歌词、缩略图、打开与默认程序)
+│   ├── folders/SKILL.md      # 3. 文件夹读写 (全位置发现、目录遍历、预览目录树、创建、打开与默认程序)
+│   ├── archives/SKILL.md     # 4. 归档读写 (ZIP 打包、多格式批量解压、ZIP 追加条目)
+│   ├── cloud/SKILL.md        # 5. 云盘与文件库 (按需下载、固定/释空、容量统计、Windows 文件库成员管理)
+│   ├── tags/SKILL.md         # 6. 标签读写 (列表、查询、覆盖设置、部分移除、重命名与彻底删除)
+│   ├── metadata/SKILL.md     # 7. 属性读写 (43 项属性全量/按字段读取、音视频文档 3D 详情与可写属性更新)
+│   ├── apps/SKILL.md         # 8. 应用与系统模板 (应用搜索、启动、卸载、候选关联应用与新建文档模板)
+│   └── favorites/SKILL.md    # 9. 收藏夹读写 (快速访问书签获取、添加、移除)
 ├── .claude-plugin/           # 📦 Claude Code 官方插件与市场规范
 ├── .codex-plugin/            # 📦 OpenAI Codex 插件清单
 ├── .agents/                  # 📦 通用 Agent 插件市场定义
@@ -80,21 +82,23 @@ nanofile-connector/
 | **Cursor / Windsurf / Copilot**          | IDE 提示词规则与 Agent 上下文规约   | [`plugins/cursor/.cursorrules`](plugins/cursor/.cursorrules)           | 直接将 `.cursorrules` 复制到项目根目录下，代码 Agent 即刻具备调用 NanoFile 的感知 |
 | **Claude / Antigravity Plugins**         | 官方 Agent Plugin 标准清单          | [`plugin.json`](plugin.json)                                           | 声明工具列表、技能路径与 MCP 服务关联，宿主自动装载                               |
 | **LangChain / LlamaIndex / CrewAI**      | Agent Toolkit 架构清单              | [`plugins/langchain/toolkit.json`](plugins/langchain/toolkit.json)     | Python/TS 开发者依据参数快速实例化 `NanoFileToolkit`                              |
-| **通用 MCP 客户端 / Registry**           | 官方 JSON Schema 协议定义           | [`mcp/schema.json`](mcp/schema.json)                                   | 各大 AI 框架与客户端一键导入 32 个标准工具参数定义与校验规则                      |
+| **通用 MCP 客户端 / Registry** | 官方 JSON Schema 协议定义 | [`mcp/schema.json`](mcp/schema.json) | 各大 AI 框架与客户端一键导入 46 个标准工具参数定义与校验规则 |
 
 ---
 
-### 🛠️ 7 大核心能力速查 (32 个标准 MCP Tools)
+### 🛠️ 9 大核心能力速查 (46 个标准 MCP Tools)
 
-|   #   | 能力分类         | 专项子技能                                      | 核心职能与代表工具                                                                                                    | 工具数 |
-| :---: | :--------------- | :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :----: |
-| **1** | **项目读写**     | [`skills/items`](skills/items/SKILL.md)         | `search_items` (搜索项目[含文件/文件夹]/搜索文件/搜索文件夹，三选一防重复检索); `operate_item`; `batch_operate_items` |   3    |
-| **2** | **文件读写**     | [`skills/files`](skills/files/SKILL.md)         | `read_file_content`; `write_file_content`; `get_file_outline`; `open_file`; `get_file_default_app`; `set_file_default_app` |   6    |
-| **3** | **文件夹读写**   | [`skills/folders`](skills/folders/SKILL.md)     | `list_locations`; `list_folder_contents`; `get_folder_tree`; `create_folder`; `open_folder`; `get_folder_default_app`; `set_folder_default_app` |   7    |
-| **4** | **标签读写**     | [`skills/tags`](skills/tags/SKILL.md)           | `list_all_tags`; `delete_tag`; `rename_tag`; `get_item_tags`; `set_item_tags`; `remove_item_tags`                     |   6    |
-| **5** | **属性读写**     | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata`; `get_item_property`; `get_media_metadata`; `set_item_properties`                                 |   4    |
-| **6** | **应用程序读写** | [`skills/apps`](skills/apps/SKILL.md)           | `search_apps`; `launch_app`; `uninstall_app`                                                                          |   3    |
-| **7** | **收藏夹读写**   | [`skills/favorites`](skills/favorites/SKILL.md) | `get_favorites`; `add_favorite`; `remove_favorite`                                                                    |   3    |
+|   #   | 能力分类 | 专项子技能 | 核心职能与代表工具 | 工具数 |
+| :---: | :------- | :--------- | :----------------- | :----: |
+| **1** | **项目读写** | [`skills/items`](skills/items/SKILL.md) | `search_items` / `operate_item` / `batch_operate_items` / `check_transfer_conflicts` | 4 |
+| **2** | **文件读写** | [`skills/files`](skills/files/SKILL.md) | `read_file_content` / `read_document_content` / `get_file_outline` / `get_media_subtitles` / `get_file_thumbnail` 等 | 9 |
+| **3** | **文件夹读写** | [`skills/folders`](skills/folders/SKILL.md) | `list_locations` / `list_folder_contents` / `get_folder_tree` / `create_folder` 等 | 7 |
+| **4** | **归档读写** | [`skills/archives`](skills/archives/SKILL.md) | `compress_items` / `extract_archives` / `add_to_archive` | 3 |
+| **5** | **云盘与文件库** | [`skills/cloud`](skills/cloud/SKILL.md) | `download_cloud_file` / `set_cloud_pin_state` / `get_cloud_stats` / `add_library_folder` / `remove_library_folder` | 5 |
+| **6** | **标签读写** | [`skills/tags`](skills/tags/SKILL.md) | `list_all_tags` / `get_item_tags` / `set_item_tags` / `remove_item_tags` / `rename_tag` / `delete_tag` | 6 |
+| **7** | **属性读写** | [`skills/metadata`](skills/metadata/SKILL.md) | `get_item_metadata` / `get_item_property` / `get_media_metadata` / `set_item_properties` | 4 |
+| **8** | **应用与模板** | [`skills/apps`](skills/apps/SKILL.md) | `search_apps` / `launch_app` / `uninstall_app` / `get_associated_apps` / `get_shell_new_templates` | 5 |
+| **9** | **收藏夹读写** | [`skills/favorites`](skills/favorites/SKILL.md) | `get_favorites` / `add_favorite` / `remove_favorite` | 3 |
 
 ---
 

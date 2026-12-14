@@ -1,0 +1,23 @@
+identity:
+  name: get_file_thumbnail
+  author: NanoFile Team
+  label:
+    en_US: Get File Thumbnail
+    zh_Hans: 提取文件缩略图
+description:
+  human:
+    en_US: "Generate a resized preview thumbnail data URI for a file or archive inner item."
+    zh_Hans: "提取文件缩略图"
+  llm: "Generate a resized preview thumbnail data URI for a file or archive inner item."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: File Path
+      zh_Hans: 文件路径
+    human_description:
+      en_US: "Target file path."
+      zh_Hans: "目标文件路径。"
+    llm_description: "Target file path or archive entry path."

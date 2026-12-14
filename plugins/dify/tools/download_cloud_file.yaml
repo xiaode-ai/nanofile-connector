@@ -1,0 +1,23 @@
+identity:
+  name: download_cloud_file
+  author: NanoFile Team
+  label:
+    en_US: Download Cloud File
+    zh_Hans: 按需下载云文件
+description:
+  human:
+    en_US: "Download an online-only cloud placeholder file to local storage on demand."
+    zh_Hans: "按需下载云文件"
+  llm: "Download an online-only cloud placeholder file to local storage on demand."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Cloud File Path
+      zh_Hans: 云文件路径
+    human_description:
+      en_US: "Cloud placeholder file path."
+      zh_Hans: "云盘在线占位文件路径。"
+    llm_description: "Absolute path to the cloud placeholder file."

@@ -1,0 +1,34 @@
+identity:
+  name: add_to_archive
+  author: NanoFile Team
+  label:
+    en_US: Add To Archive
+    zh_Hans: 向压缩包追加文件
+description:
+  human:
+    en_US: "Append additional files or folders into an existing .zip archive."
+    zh_Hans: "向压缩包追加文件"
+  llm: "Append additional files or folders into an existing .zip archive."
+parameters:
+  - name: archive_path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Archive Path
+      zh_Hans: 压缩包路径
+    human_description:
+      en_US: "Target .zip archive path."
+      zh_Hans: "已有 .zip 压缩包路径。"
+    llm_description: "Existing .zip archive path."
+  - name: sources
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Source Paths
+      zh_Hans: 待追加路径
+    human_description:
+      en_US: "Files or folders to append."
+      zh_Hans: "待追加的文件或目录。"
+    llm_description: "Array of paths to add."

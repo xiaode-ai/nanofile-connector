@@ -11,7 +11,7 @@ description: Full location discovery, multi-protocol/virtual/physical folder tra
 
 - 发现当前电脑可用的全部盘符、快捷访问、云盘、网络共享、远程协议、WSL Linux、便携设备、Windows 文件库与虚拟视图入口。
 - 列出任意本地文件夹、UNC 服务器/共享（`\\server` / `\\server\share`）、WSL 目录（`\\wsl.localhost\Ubuntu`）、远程存储（`ftp://` / `ftps://` / `sftp://` / `webdav://` / `webdavs://` / `smb://`）、便携设备（`::{...}` / `wpd://`）、压缩包（`.zip` / `.7z` / `.rar` 等及其子目录）、Windows 文件库（`.library-ms` / `libraries://`）、快捷别名（`desktop://` / `downloads://` / `documents://` / `pictures://` / `music://` / `videos://` / `home://`）及虚拟视图（`thispc://` / `favorites://` / `recent://` / `recycle://` / `tag://` / `tag://<name>` / `apps://` / `cloud://` / `network://` / `wsl://`）的内容。
-- 智能分类（`category://`）与隐私保险箱（`vault://`）属于 VIP 桌面端专属视图，不提供 AI 接口接入。
+- 智能分类（`category://`）与隐私保险箱（`vault://`）属于 受保护的桌面端专属视图，不提供 AI 接口接入。
 
 - 需要生成文件夹或压缩包的完整目录树、纯目录结构骨架或 Unicode 盒线图（支持过滤 `node_modules`/`.git` 等噪声目录）。
 

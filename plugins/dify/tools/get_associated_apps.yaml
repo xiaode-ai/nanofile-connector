@@ -1,0 +1,23 @@
+identity:
+  name: get_associated_apps
+  author: NanoFile Team
+  label:
+    en_US: Get Associated Apps
+    zh_Hans: 查询关联打开程序
+description:
+  human:
+    en_US: "Query candidate opening applications associated with a file extension, file path, or directories."
+    zh_Hans: "查询关联打开程序"
+  llm: "Query candidate opening applications associated with a file extension, file path, or directories."
+parameters:
+  - name: extension_or_path
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Extension or Path
+      zh_Hans: 扩展名或路径
+    human_description:
+      en_US: "File extension (e.g. .pdf) or file path."
+      zh_Hans: "文件扩展名或路径。"
+    llm_description: "File extension or file path."

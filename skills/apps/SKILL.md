@@ -13,7 +13,7 @@ description: Search installed Windows applications, launch desktop programs with
 - 用户需要启动某个桌面程序（可选附带参数或待打开的文件）。
 - 用户需要卸载某个应用程序（合规唤起 Windows 设置中的应用管理界面）。
 
-## 包含工具 (3 个)
+## 包含工具 (5 个)
 
 ### 1. `search_apps`
 
@@ -61,5 +61,25 @@ description: Search installed Windows applications, launch desktop programs with
 ```json
 {
   "app_name": "OldTool"
+}
+```
+
+### 4. `get_associated_apps`
+
+只读查询文件扩展名、文件路径或文件夹在系统上注册关联的候选打开程序。
+
+```json
+{
+  "extension_or_path": ".pdf"
+}
+```
+
+### 5. `get_shell_new_templates`
+
+列出当前系统注册的可用于新建空白文档的文件扩展名与模板名称。
+
+```json
+{
+  "include_icons": false
 }
 ```

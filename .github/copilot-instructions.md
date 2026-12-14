@@ -13,7 +13,7 @@ When assisting with local file management, lightning filesystem search, or tag o
    - `get_item_metadata`: Unified property reader (supports `fields` selection and `include_dir_stats`).
    - `get_item_property`: Independent single-field property reader for any item attribute.
    - `set_item_properties`: Safe attribute writer (`is_readonly`, `is_hidden`, `tags`, `shortcut_target`).
-2. Delete & Restore operations: use `operate_item` with `operation: "recycle"` (or CLI `nf trash`) for local items, `"restore"` (or `nf restore`) to restore Recycle Bin items, and `"delete"` only for remote VFS, portable devices, or Recycle Bin cleanup. VIP desktop views (Smart Categories `category://` and Privacy Vault `vault://`) have no AI connector interface.
+2. Delete & Restore operations: use `operate_item` with `operation: "recycle"` (or CLI `nf trash`) for local items, `"restore"` (or `nf restore`) to restore Recycle Bin items, and `"delete"` only for remote VFS, portable devices, or Recycle Bin cleanup. Protected desktop views (Smart Categories `category://` and Privacy Vault `vault://`) have no AI connector interface.
 3. Safety:
    - Writes to system-critical directories (`C:\Windows`, Startup folder) are blocked at the native engine level.
    - For directories requiring administrator permissions or elevated access, obtain explicit user confirmation before writing or deleting.

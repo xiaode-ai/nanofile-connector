@@ -1,0 +1,24 @@
+identity:
+  name: get_shell_new_templates
+  author: NanoFile Team
+  label:
+    en_US: Get New File Templates
+    zh_Hans: 获取系统新建模板
+description:
+  human:
+    en_US: "List registered system templates for creating new empty documents."
+    zh_Hans: "获取系统新建模板"
+  llm: "List registered system templates for creating new empty documents."
+parameters:
+  - name: include_icons
+    type: boolean
+    required: false
+    form: llm
+    default: false
+    label:
+      en_US: Include Icons
+      zh_Hans: 包含图标
+    human_description:
+      en_US: "Whether to include base64 icons."
+      zh_Hans: "是否返回图标编码（默认 false）。"
+    llm_description: "Include base64 preview icons (defaults to false)."

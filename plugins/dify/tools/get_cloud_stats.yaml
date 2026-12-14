@@ -1,0 +1,23 @@
+identity:
+  name: get_cloud_stats
+  author: NanoFile Team
+  label:
+    en_US: Get Cloud Stats
+    zh_Hans: 云盘容量占用统计
+description:
+  human:
+    en_US: "Query logical total size, local disk occupied size, and file counts for cloud folders."
+    zh_Hans: "云盘容量占用统计"
+  llm: "Query logical total size, local disk occupied size, and file counts for cloud folders."
+parameters:
+  - name: paths
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Cloud Paths
+      zh_Hans: 云盘路径列表
+    human_description:
+      en_US: "Cloud drive roots or folders."
+      zh_Hans: "云盘根目录或子目录路径列表。"
+    llm_description: "Array of cloud folder paths."

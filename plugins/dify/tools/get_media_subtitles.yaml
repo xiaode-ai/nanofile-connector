@@ -1,0 +1,23 @@
+identity:
+  name: get_media_subtitles
+  author: NanoFile Team
+  label:
+    en_US: Get Media Subtitles
+    zh_Hans: 读取媒体歌词字幕
+description:
+  human:
+    en_US: "Find and read lyrics/subtitles for audio/video files or locate the paired media file from a subtitle."
+    zh_Hans: "读取媒体歌词字幕"
+  llm: "Find and read lyrics/subtitles for audio/video files or locate the paired media file from a subtitle."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Media or Subtitle Path
+      zh_Hans: 媒体或字幕路径
+    human_description:
+      en_US: "Path to media or subtitle file."
+      zh_Hans: "音视频或歌词字幕文件路径。"
+    llm_description: "Absolute path to audio, video, or subtitle/lyric file."

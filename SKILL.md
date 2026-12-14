@@ -3,7 +3,7 @@ name: nanofile-connector
 description: Connect your AI assistant to NanoFile for high-performance local file search, file/folder operations, default app management, tag catalog, installed app management, and favorites.
 ---
 
-# NanoFile Agent Connector & Skills (7 大核心能力全集)
+# NanoFile Agent Connector & Skills (9 大核心能力全集)
 
 > 💡 **【推荐调用建议 (Best Practices)】**：
 >
@@ -13,9 +13,9 @@ description: Connect your AI assistant to NanoFile for high-performance local fi
 >    - **原生 CLI 命令行环境**（推荐，全平台原生无依赖）：安装 NanoFile 后终端直接可用 `nf <command>`（如 `nf search "报告" --ext pdf`、`nf cat <path>`、`nf call <tool_name> '<json_arguments>'`）。
 >    - **脚本透传环境**：可使用 `node scripts/nanofile_cli.mjs <tool_name> '<json_arguments>'` 执行对应能力（内部优先直调 `nf` 原生二进制）。
 
-## 1. 7 大能力子技能结构
+## 1. 9 大能力子技能结构
 
-NanoFile MCP 包含 32 个标准工具，检索能力全盘收拢于 `search_items`，全面支持跨位置浏览、文件夹预览目录树（`get_folder_tree`）及全格式文档大纲抽取（`get_file_outline`），属性读取与受控修改支持统一全量与单字段独立调用（智能分类与隐私保险箱等 VIP 页面视图不接入 AI 接口）：
+NanoFile MCP 包含 46 个标准工具，检索能力全盘收拢于 `search_items`，全面支持跨位置浏览、文件夹预览目录树（`get_folder_tree`）、全格式文档大纲与正文提取（`get_file_outline` / `read_document_content`）、归档压缩与冲突预检、云盘按需下载与文件库管理，以及 43 项属性统一/单字段独立调用（智能分类与隐私保险箱等受保护页面视图不接入 AI 接口）：
 
 ```
 nanofile-connector/

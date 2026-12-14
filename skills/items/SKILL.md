@@ -13,7 +13,7 @@ description: Universal item search and cross-location lifecycle operations (move
 - 用户需要移动、复制、重命名项目，或将项目安全移入 Windows 回收站。
 - 用户需要对多个项目执行批量移动、复制或删除。
 
-## 包含工具 (3 个)
+## 包含工具 (4 个)
 
 ### 1. `search_items` (唯一全能检索工具)
 
@@ -76,7 +76,7 @@ description: Universal item search and cross-location lifecycle operations (move
 > **安全策略**：
 >
 > - 本地普通文件/目录删除统一走 `recycle`（移入 Windows 回收站），普通本地路径拒绝直接 `delete`；仅回收站内条目、远程存储或便携设备项允许 `delete`。
-> - 回收站内条目可通过 `restore` 一键还原至原位置；系统关键目录（`C:\Windows`、启动项）及智能分类（`category://`）、隐私保险箱（`vault://`）等 VIP 专属视图不提供 AI 接口接入。
+> - 回收站内条目可通过 `restore` 一键还原至原位置；系统关键目录（`C:\Windows`、启动项）及智能分类（`category://`）、隐私保险箱（`vault://`）等 受保护专属视图不提供 AI 接口接入。
 
 ### 3. `batch_operate_items`
 
@@ -87,5 +87,17 @@ description: Universal item search and cross-location lifecycle operations (move
   "operation": "move", // "move" | "copy" | "recycle" | "restore" | "delete"
   "source_paths": ["D:\\Data\\file1.txt", "D:\\Data\\file2.txt"],
   "destination_directory": "D:\\Backup"
+}
+```
+
+### 4. `check_transfer_conflicts`
+
+移动或复制前预检目标目录中是否存在重名文件或文件夹冲突。
+
+```json
+{
+  "sources": ["D:\\Data\\file1.txt", "D:\\Data\\folderA"],
+  "dest_dir": "D:\\Backup",
+  "operation": "copy"
 }
 ```

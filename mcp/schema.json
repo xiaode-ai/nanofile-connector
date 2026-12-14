@@ -153,11 +153,56 @@
       "name": "batch_operate_items"
     },
     {
-      "description": "Read the UTF-8 text content of a specified file with optional character limit.",
+      "description": "Pre-check whether moving or copying source files and folders into a destination directory will collide with existing names before executing the transfer.",
       "inputSchema": {
         "properties": {
+          "dest_dir": {
+            "description": "Target destination directory path",
+            "type": "string"
+          },
+          "operation": {
+            "description": "Intended transfer operation type (defaults to copy)",
+            "enum": [
+              "copy",
+              "move"
+            ],
+            "type": "string"
+          },
+          "sources": {
+            "description": "Source file or folder paths",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "sources",
+          "dest_dir"
+        ],
+        "type": "object"
+      },
+      "name": "check_transfer_conflicts"
+    },
+    {
+      "description": "Read plain text content of a specified file with automatic UTF-8/GB18030 detection and optional character window limits.",
+      "inputSchema": {
+        "properties": {
+          "encoding": {
+            "description": "Optional text encoding override (defaults to auto).",
+            "enum": [
+              "auto",
+              "utf8",
+              "gb18030"
+            ],
+            "type": "string"
+          },
           "max_characters": {
             "description": "Optional max characters to read. Defaults to 0 or omitted for full file content without limitation.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Optional starting character offset for paged reading (defaults to 0).",
             "type": "integer"
           },
           "path": {
@@ -299,6 +344,70 @@
       "name": "get_file_outline"
     },
     {
+      "description": "Extract plain text content from Office documents (DOCX, DOC, XLSX, XLS, PPTX, PPT), OpenDocument files (ODT, ODS, ODP), tabular text (CSV, TSV), e-books (EPUB, MOBI, AZW3), RTF, and text-layer PDF documents across local, cloud, remote VFS, portable device, and archive files.",
+      "inputSchema": {
+        "properties": {
+          "max_characters": {
+            "description": "Optional maximum characters to return (0 or omitted returns full text)",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Optional starting character offset (defaults to 0)",
+            "type": "integer"
+          },
+          "path": {
+            "description": "Document path, alias, remote URI, or archive inner file path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "read_document_content"
+    },
+    {
+      "description": "Find and read matching lyrics (.lrc) or subtitle files (.srt, .vtt, .ass, .ssa) next to an audio/video file, or locate the paired media file when given a subtitle or lyrics path.",
+      "inputSchema": {
+        "properties": {
+          "max_characters": {
+            "description": "Optional character limit for returned subtitle/lyrics text",
+            "type": "integer"
+          },
+          "path": {
+            "description": "Path to a media file (audio/video) or a subtitle/lyrics file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "get_media_subtitles"
+    },
+    {
+      "description": "Generate a resized preview thumbnail data URI for an image, document, video, or archive inner file.",
+      "inputSchema": {
+        "properties": {
+          "max_size": {
+            "description": "Maximum thumbnail pixel dimension (64 to 1024, defaults to 256)",
+            "type": "integer"
+          },
+          "path": {
+            "description": "Path to the target file, alias, portable device item, or archive inner file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "get_file_thumbnail"
+    },
+    {
       "description": "Discover all available file and folder entrypoints including drives, quick access folders, cloud drives, network shares, remote servers (FTP/FTPS/SFTP/WebDAV/SMB), WSL distros, portable devices, libraries, and virtual views.",
       "inputSchema": {
         "properties": {
@@ -430,7 +539,7 @@
       "name": "open_folder"
     },
     {
-      "description": "Generate a folder preview directory tree (structured entries and standard Unicode box-drawing tree) for any local, cloud, UNC/WSL, remote VFS (ftp/sftp/webdav/smb), or archive container (.zip/.7z/.rar). Supports depth limiting, directories-only mode, build-noise filtering, and safe VIP view exclusion.",
+      "description": "Generate a folder preview directory tree (structured entries and standard Unicode box-drawing tree) for any local, cloud, UNC/WSL, remote VFS (ftp/sftp/webdav/smb), or archive container (.zip/.7z/.rar). Supports depth limiting, directories-only mode, build-noise filtering, and safe protected-view exclusion.",
       "inputSchema": {
         "properties": {
           "exclude_noise": {
@@ -469,6 +578,187 @@
         "type": "object"
       },
       "name": "get_folder_tree"
+    },
+    {
+      "description": "Compress one or more files or folders into a .zip archive inside a target directory.",
+      "inputSchema": {
+        "properties": {
+          "dest_dir": {
+            "description": "Destination folder where the generated .zip archive will be saved",
+            "type": "string"
+          },
+          "sources": {
+            "description": "List of source file or folder paths to archive",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "sources",
+          "dest_dir"
+        ],
+        "type": "object"
+      },
+      "name": "compress_items"
+    },
+    {
+      "description": "Extract one or more archive files (.zip, .7z, .rar, .tar, .gz) into dedicated subfolders under a target directory.",
+      "inputSchema": {
+        "properties": {
+          "dest_dir": {
+            "description": "Destination directory for extracted archive folders",
+            "type": "string"
+          },
+          "sources": {
+            "description": "List of archive file paths to extract",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "sources",
+          "dest_dir"
+        ],
+        "type": "object"
+      },
+      "name": "extract_archives"
+    },
+    {
+      "description": "Append additional files or folders into an existing .zip archive.",
+      "inputSchema": {
+        "properties": {
+          "archive_path": {
+            "description": "Path to an existing .zip archive file",
+            "type": "string"
+          },
+          "inner_dir": {
+            "description": "Optional inner subfolder path inside the archive (defaults to archive root)",
+            "type": "string"
+          },
+          "sources": {
+            "description": "Files or folders to append into the archive",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "archive_path",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "name": "add_to_archive"
+    },
+    {
+      "description": "Download an online-only cloud placeholder file to local storage on demand.",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "description": "Path to the cloud placeholder file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "download_cloud_file"
+    },
+    {
+      "description": "Pin cloud files or folders to keep offline copies on this device (pin=true) or free up local space as online-only (pin=false).",
+      "inputSchema": {
+        "properties": {
+          "paths": {
+            "description": "Cloud file or folder paths to update",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pin": {
+            "description": "True to always keep locally on this device; false to free local disk space",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "paths",
+          "pin"
+        ],
+        "type": "object"
+      },
+      "name": "set_cloud_pin_state"
+    },
+    {
+      "description": "Query logical total size, actual local disk occupied size, and file counts for one or more cloud drive roots or folders.",
+      "inputSchema": {
+        "properties": {
+          "force_refresh": {
+            "description": "Optional flag to bypass cached statistics (defaults to false)",
+            "type": "boolean"
+          },
+          "paths": {
+            "description": "Cloud folder or drive root paths",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "type": "object"
+      },
+      "name": "get_cloud_stats"
+    },
+    {
+      "description": "Include an existing folder into a Windows library definition (.library-ms).",
+      "inputSchema": {
+        "properties": {
+          "folder_path": {
+            "description": "Path to the folder to include",
+            "type": "string"
+          },
+          "library_path": {
+            "description": "Path to the target .library-ms file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "library_path",
+          "folder_path"
+        ],
+        "type": "object"
+      },
+      "name": "add_library_folder"
+    },
+    {
+      "description": "Remove a folder reference from a Windows library definition (.library-ms) without deleting the physical folder.",
+      "inputSchema": {
+        "properties": {
+          "folder_path": {
+            "description": "Path to the folder to remove from the library",
+            "type": "string"
+          },
+          "library_path": {
+            "description": "Path to the target .library-ms file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "library_path",
+          "folder_path"
+        ],
+        "type": "object"
+      },
+      "name": "remove_library_folder"
     },
     {
       "description": "List all existing custom tags across the system along with their usage counts.",
@@ -785,7 +1075,37 @@
       "name": "uninstall_app"
     },
     {
-      "description": "List all bookmarked favorite directories and quick access locations from the user database.",
+      "description": "Query candidate applications associated with opening a file extension, file path, or directory.",
+      "inputSchema": {
+        "properties": {
+          "extension_or_path": {
+            "description": "File extension (e.g. '.pdf', 'txt') or path",
+            "type": "string"
+          },
+          "is_directory": {
+            "description": "Set true to query candidate apps for opening folders",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_associated_apps"
+    },
+    {
+      "description": "List registered system templates available for creating new empty documents by extension.",
+      "inputSchema": {
+        "properties": {
+          "include_icons": {
+            "description": "Include base64 preview icons in output (defaults to false)",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_shell_new_templates"
+    },
+    {
+      "description": "List all bookmarked favorite directories and quick access locations.",
       "inputSchema": {
         "properties": {},
         "type": "object"
@@ -793,7 +1113,7 @@
       "name": "get_favorites"
     },
     {
-      "description": "Add a folder path to favorites/quick access in the user database.",
+      "description": "Add a folder path to favorites and quick access.",
       "inputSchema": {
         "properties": {
           "alias": {
@@ -813,7 +1133,7 @@
       "name": "add_favorite"
     },
     {
-      "description": "Remove a folder path from favorites in the user database.",
+      "description": "Remove a folder path from favorites and quick access.",
       "inputSchema": {
         "properties": {
           "path": {

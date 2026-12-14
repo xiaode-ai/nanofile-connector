@@ -44,7 +44,10 @@
 | 命令         | 别名            | 说明                     | 典型示例                                         |
 | :----------- | :-------------- | :----------------------- | :----------------------------------------------- |
 | `nf search`  | `nf find`       | 毫秒级全盘极速检索       | `nf search "财务报表" --ext xlsx --limit 10`     |
-| `nf cat`     | `nf read`       | 读取文本文件内容         | `nf cat "D:\docs\config.json" --limit 500`       |
+| `nf cat`     | `nf read`       | 读取文本文件内容(支持编码) | `nf cat "D:\docs\config.json" --limit 500`       |
+| `nf doc`     | `nf read-doc`   | 提取 Office/PDF/电子书正文 | `nf doc "D:\Docs\report.docx" --limit 2000`     |
+| `nf subtitle`| `nf lyrics`     | 读取匹配歌词字幕或媒体配对 | `nf subtitle "D:\Music\song.mp3" --json`        |
+| `nf thumb`   | `nf thumbnail`  | 生成缩放预览缩略图         | `nf thumb "D:\Images\cover.png" --size 256`     |
 | `nf write`   | -               | 创建或覆盖写入文件       | `nf write "D:\test.txt" "hello" --overwrite`     |
 | `nf locations` | `nf drives` / `nf disks` | 发现所有驱动器与虚拟位置 | `nf locations --json
 nf tree D:\Project --no-noise --dirs-only
@@ -57,6 +60,12 @@ nf outline D:\Notes\arch.md --section backlinks,relations --json` / `nf location
 | `nf open`    | -               | 打开文件、目录或虚拟视图   | `nf open "D:\file.pdf" --app "acrobat.exe"`      |
 | `nf mv`      | `nf move`       | 跨本地与远程移动项目       | `nf mv "D:\a.txt" "D:\Backup\a.txt"`             |
 | `nf cp`      | `nf copy`       | 复制、提取或添加到压缩包   | `nf cp "D:\a.txt" "D:\Backup\a_copy.txt"`        |
+| `nf conflicts` | -             | 移动复制前重名冲突预检     | `nf conflicts "D:\Backup" "D:\a.txt" --json`    |
+| `nf zip`     | `nf compress`   | 打包生成 .zip 归档         | `nf zip "D:\Archives" "D:\Project"`              |
+| `nf unzip`   | `nf extract`    | 批量解压归档压缩包         | `nf unzip "D:\Out" "D:\bundle.zip"`              |
+| `nf zip-add` | -               | 向已有 .zip 追加文件       | `nf zip-add "D:\bundle.zip" "D:\note.txt"`        |
+| `nf cloud`   | -               | 云盘下载/固定与容量统计    | `nf cloud pin "C:\Users\Me\OneDrive\work"`      |
+| `nf lib`     | `nf library`    | Windows 文件库成员增删     | `nf lib add "D:\Docs.library-ms" "D:\Work"`       |
 | `nf rename`  | -               | 重命名文件或目录           | `nf rename "D:\old.txt" "D:\new.txt"`            |
 | `nf trash`   | -               | 安全移入 Windows 回收站    | `nf trash "D:\temp.log"`                         |
 | `nf restore` | -               | 从回收站还原已删除项目     | `nf restore "C:\$Recycle.Bin\...\temp.log"`      |
@@ -66,6 +75,8 @@ nf outline D:\Notes\arch.md --section backlinks,relations --json` / `nf location
 | `nf tag`     | `nf tags`       | 标签管理（增删改查）     | `nf tag set "D:\file.txt" "Work" "Important"`    |
 | `nf fav`     | `nf favorites`  | 收藏夹与快速访问管理     | `nf fav list` / `nf fav add "D:\Work"`           |
 | `nf app`     | `nf apps`       | 已安装应用检索与启动     | `nf app list "notepad"` / `nf app run "notepad"` |
+| `nf assoc`   | -               | 查询扩展名或目录关联程序   | `nf assoc .pdf --json`                             |
+| `nf templates` | -             | 列出系统右键新建空白模板   | `nf templates --json`                              |
 | `nf tools`   | `nf list-tools` | 列出所有底层 MCP 工具    | `nf tools --json`                                |
 | `nf call`    | -               | **原生 MCP 直通调度**    | `nf call search_items '{"query":"doc"}' --json`  |
 | `nf version` | -               | 显示 CLI 版本号          | `nf version`                                     |

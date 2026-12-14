@@ -1,0 +1,34 @@
+identity:
+  name: set_cloud_pin_state
+  author: NanoFile Team
+  label:
+    en_US: Set Cloud Pin State
+    zh_Hans: 设置云盘固定状态
+description:
+  human:
+    en_US: "Pin cloud files/folders offline or free up local disk space."
+    zh_Hans: "设置云盘固定状态"
+  llm: "Pin cloud files/folders offline or free up local disk space."
+parameters:
+  - name: paths
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Paths
+      zh_Hans: 云盘路径列表
+    human_description:
+      en_US: "Cloud paths to update."
+      zh_Hans: "云盘文件或目录路径。"
+    llm_description: "Array of cloud item paths."
+  - name: pin
+    type: boolean
+    required: true
+    form: llm
+    label:
+      en_US: Keep Offline
+      zh_Hans: 始终本地保留
+    human_description:
+      en_US: "True to pin locally; false to free space."
+      zh_Hans: "true 保留离线副本，false 释放空间。"
+    llm_description: "Boolean pin flag."

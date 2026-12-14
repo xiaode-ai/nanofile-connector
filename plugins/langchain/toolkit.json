@@ -22,7 +22,11 @@
         "list_folder_contents",
         "create_folder",
         "get_file_outline",
-        "get_folder_tree"
+        "get_folder_tree",
+        "check_transfer_conflicts",
+        "read_document_content",
+        "get_media_subtitles",
+        "get_file_thumbnail"
       ]
     },
     {
@@ -42,7 +46,9 @@
         "get_file_default_app",
         "set_file_default_app",
         "get_folder_default_app",
-        "set_folder_default_app"
+        "set_folder_default_app",
+        "get_associated_apps",
+        "get_shell_new_templates"
       ]
     },
     {
@@ -70,6 +76,24 @@
         "get_favorites",
         "add_favorite",
         "remove_favorite"
+      ]
+    },
+    {
+      "name": "ArchivesToolkit",
+      "tools": [
+        "compress_items",
+        "extract_archives",
+        "add_to_archive"
+      ]
+    },
+    {
+      "name": "CloudLibraryToolkit",
+      "tools": [
+        "download_cloud_file",
+        "set_cloud_pin_state",
+        "get_cloud_stats",
+        "add_library_folder",
+        "remove_library_folder"
       ]
     }
   ]

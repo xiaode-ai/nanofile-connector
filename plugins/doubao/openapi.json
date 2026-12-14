@@ -667,6 +667,447 @@
           }
         }
       }
+    },
+    "/api/items/check_conflicts": {
+      "post": {
+        "operationId": "check_transfer_conflicts",
+        "summary": "预检传输重名冲突",
+        "description": "预检传输重名冲突",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dest_dir": {
+                    "type": "string"
+                  },
+                  "operation": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/files/read_document": {
+      "post": {
+        "operationId": "read_document_content",
+        "summary": "提取多格式文档正文",
+        "description": "提取多格式文档正文",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "type": "integer"
+                  },
+                  "max_characters": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/files/media_subtitles": {
+      "post": {
+        "operationId": "get_media_subtitles",
+        "summary": "读取媒体歌词或字幕",
+        "description": "读取媒体歌词或字幕",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "max_characters": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/files/thumbnail": {
+      "post": {
+        "operationId": "get_file_thumbnail",
+        "summary": "提取文件预览缩略图",
+        "description": "提取文件预览缩略图",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "max_size": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/archives/compress": {
+      "post": {
+        "operationId": "compress_items",
+        "summary": "打包压缩文件或目录",
+        "description": "打包压缩文件或目录",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dest_dir": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/archives/extract": {
+      "post": {
+        "operationId": "extract_archives",
+        "summary": "批量解压归档文件",
+        "description": "批量解压归档文件",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dest_dir": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/archives/add": {
+      "post": {
+        "operationId": "add_to_archive",
+        "summary": "向已有ZIP追加条目",
+        "description": "向已有ZIP追加条目",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "archive_path": {
+                    "type": "string"
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "inner_dir": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/cloud/download": {
+      "post": {
+        "operationId": "download_cloud_file",
+        "summary": "按需下载云盘占位文件",
+        "description": "按需下载云盘占位文件",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/cloud/pin": {
+      "post": {
+        "operationId": "set_cloud_pin_state",
+        "summary": "设置云盘本地固定状态",
+        "description": "设置云盘本地固定状态",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "pin": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/cloud/stats": {
+      "post": {
+        "operationId": "get_cloud_stats",
+        "summary": "查询云盘容量与本地占用",
+        "description": "查询云盘容量与本地占用",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_refresh": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/libraries/add": {
+      "post": {
+        "operationId": "add_library_folder",
+        "summary": "添加文件夹到Windows文件库",
+        "description": "添加文件夹到Windows文件库",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "library_path": {
+                    "type": "string"
+                  },
+                  "folder_path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/libraries/remove": {
+      "post": {
+        "operationId": "remove_library_folder",
+        "summary": "从Windows文件库移除目录",
+        "description": "从Windows文件库移除目录",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "library_path": {
+                    "type": "string"
+                  },
+                  "folder_path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/apps/associated": {
+      "post": {
+        "operationId": "get_associated_apps",
+        "summary": "查询扩展名或目录候选应用",
+        "description": "查询扩展名或目录候选应用",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "extension_or_path": {
+                    "type": "string"
+                  },
+                  "is_directory": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
+    },
+    "/api/apps/shell_new_templates": {
+      "post": {
+        "operationId": "get_shell_new_templates",
+        "summary": "枚举系统新建文档模板",
+        "description": "枚举系统新建文档模板",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "include_icons": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作结果"
+          }
+        }
+      }
     }
   }
 }

@@ -63,7 +63,7 @@
     {
       "name": "cat",
       "alias": "read",
-      "description": "Read text content of a specified file",
+      "description": "Read text file content with auto UTF-8/GB18030 detection",
       "options": [
         {
           "name": "--offset",
@@ -79,6 +79,11 @@
           "name": "--json",
           "description": "Output structured JSON format",
           "type": "boolean"
+        },
+        {
+          "name": "--encoding",
+          "description": "Optional text encoding override (auto, utf8, gb18030)",
+          "type": "string"
         }
       ]
     },
@@ -475,6 +480,188 @@
       "name": "version",
       "description": "Display NanoFile CLI version",
       "options": []
+    },
+    {
+      "name": "doc",
+      "alias": "read-doc",
+      "description": "Extract plain text from Word, Excel, PowerPoint, OpenDocument, CSV, e-books, RTF, and PDF files",
+      "options": [
+        {
+          "name": "--offset",
+          "description": "Starting character offset",
+          "type": "number"
+        },
+        {
+          "name": "--limit",
+          "description": "Maximum characters to return",
+          "type": "number"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "subtitle",
+      "alias": "lyrics",
+      "description": "Read matching lyrics or subtitles for a media file, or locate the paired media file",
+      "options": [
+        {
+          "name": "--limit",
+          "description": "Maximum characters to return",
+          "type": "number"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "thumb",
+      "alias": "thumbnail",
+      "description": "Generate a resized thumbnail preview data URI for a file or archive item",
+      "options": [
+        {
+          "name": "--size",
+          "description": "Thumbnail maximum pixel size (64-1024)",
+          "type": "number"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "conflicts",
+      "description": "Pre-check filename collisions in a destination folder before moving or copying items",
+      "options": [
+        {
+          "name": "--cut",
+          "description": "Treat intended transfer as a move operation",
+          "type": "boolean"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "zip",
+      "alias": "compress",
+      "description": "Compress one or more files or folders into a .zip archive",
+      "options": [
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "unzip",
+      "alias": "extract",
+      "description": "Extract one or more archives into dedicated destination folders",
+      "options": [
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "zip-add",
+      "description": "Append additional files or folders into an existing .zip archive",
+      "options": [
+        {
+          "name": "--inner-dir",
+          "description": "Optional subfolder inside the archive",
+          "type": "string"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "cloud",
+      "description": "Download on-demand cloud files, manage offline pin states, or query cloud storage stats",
+      "subcommands": [
+        "download",
+        "pin",
+        "unpin",
+        "stats"
+      ],
+      "options": [
+        {
+          "name": "--refresh",
+          "description": "Bypass cached cloud stats",
+          "type": "boolean"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "lib",
+      "alias": "library",
+      "description": "Add or remove folder references in a Windows library (.library-ms)",
+      "subcommands": [
+        "add",
+        "remove"
+      ],
+      "options": [
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "assoc",
+      "description": "List candidate opening applications associated with an extension, file, or directory",
+      "options": [
+        {
+          "name": "--dir",
+          "description": "Query candidate apps for folders",
+          "type": "boolean"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "templates",
+      "description": "List system registered new-file document templates",
+      "options": [
+        {
+          "name": "--icons",
+          "description": "Include base64 preview icons",
+          "type": "boolean"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
     }
   ]
 }

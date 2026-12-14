@@ -1,0 +1,23 @@
+identity:
+  name: read_document_content
+  author: NanoFile Team
+  label:
+    en_US: Read Document Content
+    zh_Hans: 提取文档正文
+description:
+  human:
+    en_US: "Extract plain text content from Office documents, spreadsheets, presentations, OpenDocument, e-books, RTF, and text-layer PDFs."
+    zh_Hans: "提取文档正文"
+  llm: "Extract plain text content from Office documents, spreadsheets, presentations, OpenDocument, e-books, RTF, and text-layer PDFs."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Document Path
+      zh_Hans: 文档路径
+    human_description:
+      en_US: "Path to the document file."
+      zh_Hans: "目标文档文件路径。"
+    llm_description: "Document path, remote URI, or archive inner file path."

@@ -1,0 +1,34 @@
+identity:
+  name: add_library_folder
+  author: NanoFile Team
+  label:
+    en_US: Add Library Folder
+    zh_Hans: 文件库加入目录
+description:
+  human:
+    en_US: "Include an existing folder into a Windows library (.library-ms)."
+    zh_Hans: "文件库加入目录"
+  llm: "Include an existing folder into a Windows library (.library-ms)."
+parameters:
+  - name: library_path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Library Path
+      zh_Hans: 文件库路径
+    human_description:
+      en_US: "Target .library-ms file path."
+      zh_Hans: "目标 .library-ms 文件库路径。"
+    llm_description: "Path to .library-ms file."
+  - name: folder_path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Folder Path
+      zh_Hans: 成员目录
+    human_description:
+      en_US: "Folder path to include."
+      zh_Hans: "要加入的物理文件夹路径。"
+    llm_description: "Folder path to include in library."
