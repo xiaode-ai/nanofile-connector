@@ -6,9 +6,9 @@ identity:
     zh_Hans: 项目操作
 description:
   human:
-    en_US: "Perform a safe lifecycle operation on a file or folder: move, copy, rename, or recycle to the Windows Recycle Bin."
-    zh_Hans: "对文件或文件夹执行安全操作：移动、复制、重命名，或移入 Windows 回收站。"
-  llm: "Perform a safe lifecycle operation on a single file or folder. Use recycle to move the item to the Windows Recycle Bin, where it stays restorable."
+    en_US: "Perform lifecycle operations across local, remote, archive, portable device, and Recycle Bin locations."
+    zh_Hans: "跨本地、远程协议、压缩包、便携设备与回收站执行安全操作（移动、复制、重命名、回收、还原或受控删除）。"
+  llm: "Perform lifecycle operations across local, remote VFS, archive, portable device, and Recycle Bin items. Use recycle for local trash, restore to recover from Recycle Bin, and delete only for remote, WPD, or Recycle Bin cleanup."
 parameters:
   - name: operation
     type: select
@@ -38,6 +38,14 @@ parameters:
         label:
           en_US: Recycle (Trash)
           zh_Hans: 移入回收站
+      - value: restore
+        label:
+          en_US: Restore from Recycle Bin
+          zh_Hans: 从回收站还原
+      - value: delete
+        label:
+          en_US: Delete (Remote / WPD / Recycle)
+          zh_Hans: 删除（远程/便携/回收站）
   - name: source_path
     type: string
     required: true

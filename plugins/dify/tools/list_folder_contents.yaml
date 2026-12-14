@@ -6,9 +6,9 @@ identity:
     zh_Hans: 列出目录内容
 description:
   human:
-    en_US: "List the direct contents of a folder, including size and type for each entry."
-    zh_Hans: "列出目录的直接子项，包含每个条目的大小与类型。"
-  llm: "List the direct children of a directory together with their size and type. This is not recursive."
+    en_US: "List contents of any physical, network, remote VFS, WSL, portable device, archive, library, or virtual view directory."
+    zh_Hans: "列出任意物理、网络共享、远程协议、WSL、便携设备、压缩包、文件库或虚拟视图目录的子项。"
+  llm: "List children of any folder, archive, remote URI (ftp/sftp/webdav/smb), portable device (::...), library (.library-ms), known alias (desktop://), or virtual view (thispc://, recycle://, recent://, favorites://, tag://, apps://, cloud://, network://, wsl://, wpd://)."
 parameters:
   - name: path
     type: string

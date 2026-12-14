@@ -1,0 +1,83 @@
+identity:
+  name: get_folder_tree
+  author: NanoFile Team
+  label:
+    en_US: Get Folder Tree
+    zh_Hans: 获取文件夹预览目录树
+description:
+  human:
+    en_US: "Generate a folder preview directory tree and Unicode box-drawing structure for local, cloud, remote VFS, or archive containers."
+    zh_Hans: "为本地目录、云盘、远程存储或压缩包生成结构化目录树及 Unicode 盒线树文本。"
+  llm: "Generate a folder preview tree (structured entries and Unicode box-drawing tree text) for local folders, cloud folders, UNC/WSL paths, remote VFS URIs, or archives (.zip/.7z/.rar)."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Folder Path
+      zh_Hans: 目录或压缩包路径
+    human_description:
+      en_US: "Folder path, alias, remote URI, or archive path."
+      zh_Hans: "文件夹路径、快捷别名、远程 URI 或压缩包路径。"
+    llm_description: "Target folder, alias (desktop://, ~), remote URI, or archive path."
+  - name: max_depth
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Max Depth
+      zh_Hans: 最大层级深度
+    human_description:
+      en_US: "Optional maximum depth (1 = immediate children)."
+      zh_Hans: "可选最大扫描深度（1 表示仅直接子项）。"
+    llm_description: "Optional positive integer maximum traversal depth."
+  - name: include_files
+    type: boolean
+    required: false
+    form: llm
+    default: true
+    label:
+      en_US: Include Files
+      zh_Hans: 包含文件
+    human_description:
+      en_US: "Include files (true) or directories only (false)."
+      zh_Hans: "是否包含文件（false 仅返回纯文件夹结构骨架）。"
+    llm_description: "Set true to include files, or false for directory skeleton only."
+  - name: exclude_noise
+    type: boolean
+    required: false
+    form: llm
+    default: false
+    label:
+      en_US: Exclude Build Noise
+      zh_Hans: 过滤构建噪声目录
+    human_description:
+      en_US: "Exclude node_modules, .git, target, dist, etc."
+      zh_Hans: "是否过滤 node_modules、.git、target、dist 等构建目录。"
+    llm_description: "Set true to skip common VCS/build noise directories."
+  - name: format
+    type: select
+    required: false
+    form: llm
+    default: both
+    label:
+      en_US: Output Format
+      zh_Hans: 输出格式
+    human_description:
+      en_US: "Return both, json, or tree text."
+      zh_Hans: "输出格式：both、json 或 tree。"
+    llm_description: "Output format: 'both' (default), 'json', or 'tree'."
+    options:
+      - value: both
+        label:
+          en_US: Both (JSON + Tree)
+          zh_Hans: 全部输出
+      - value: tree
+        label:
+          en_US: Unicode Tree Only
+          zh_Hans: 仅盒线目录树
+      - value: json
+        label:
+          en_US: Structured JSON Only
+          zh_Hans: 仅结构化节点

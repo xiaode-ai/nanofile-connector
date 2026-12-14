@@ -46,14 +46,21 @@
 | `nf search`  | `nf find`       | 毫秒级全盘极速检索       | `nf search "财务报表" --ext xlsx --limit 10`     |
 | `nf cat`     | `nf read`       | 读取文本文件内容         | `nf cat "D:\docs\config.json" --limit 500`       |
 | `nf write`   | -               | 创建或覆盖写入文件       | `nf write "D:\test.txt" "hello" --overwrite`     |
-| `nf ls`      | `nf list`       | 浏览目录子项目           | `nf ls "D:\Projects" --limit 20`                 |
-| `nf mkdir`   | -               | 递归创建目录             | `nf mkdir "D:\Projects\NewFolder"`               |
-| `nf open`    | -               | 打开文件或目录           | `nf open "D:\file.pdf" --app "acrobat.exe"`      |
-| `nf mv`      | `nf move`       | 移动文件或目录           | `nf mv "D:\a.txt" "D:\Backup\a.txt"`             |
-| `nf cp`      | `nf copy`       | 复制文件或目录           | `nf cp "D:\a.txt" "D:\Backup\a_copy.txt"`        |
-| `nf rename`  | -               | 重命名文件或目录         | `nf rename "D:\old.txt" "D:\new.txt"`            |
-| `nf trash`   | -               | 安全移入 Windows 回收站  | `nf trash "D:\temp.log"`                         |
-| `nf rm`      | `nf delete`     | 移入 Windows 回收站      | `nf rm "D:\junk.tmp"`                            |
+| `nf locations` | `nf drives` / `nf disks` | 发现所有驱动器与虚拟位置 | `nf locations --json
+nf tree D:\Project --no-noise --dirs-only
+nf outline D:\Docs\spec.pdf --json
+nf outline D:\Notes\arch.md --section backlinks,relations --json` / `nf locations cloud`     |
+| `nf tree`      | `nf folder-tree`         | 生成文件夹/压缩包预览目录树 | `nf tree D:\Project --no-noise --depth 2`       |
+| `nf outline`   | `nf catalog` / `nf toc`  | 提取文件预览目录与文档大纲 | `nf outline D:\Docs\spec.pdf`                  |
+| `nf ls`      | `nf list`       | 浏览任意物理/远程/虚拟目录 | `nf ls "desktop://" --limit 20` / `nf ls "a.zip"` |
+| `nf mkdir`   | -               | 递归创建目录（含远程 VFS） | `nf mkdir "D:\Projects\NewFolder"`               |
+| `nf open`    | -               | 打开文件、目录或虚拟视图   | `nf open "D:\file.pdf" --app "acrobat.exe"`      |
+| `nf mv`      | `nf move`       | 跨本地与远程移动项目       | `nf mv "D:\a.txt" "D:\Backup\a.txt"`             |
+| `nf cp`      | `nf copy`       | 复制、提取或添加到压缩包   | `nf cp "D:\a.txt" "D:\Backup\a_copy.txt"`        |
+| `nf rename`  | -               | 重命名文件或目录           | `nf rename "D:\old.txt" "D:\new.txt"`            |
+| `nf trash`   | -               | 安全移入 Windows 回收站    | `nf trash "D:\temp.log"`                         |
+| `nf restore` | -               | 从回收站还原已删除项目     | `nf restore "C:\$Recycle.Bin\...\temp.log"`      |
+| `nf rm`      | `nf delete`     | 本地移入回收站；远程/WPD/回收站删除 | `nf rm "D:\junk.tmp"`                   |
 | `nf meta`    | `nf metadata`   | 统一或按字段获取属性元数据 | `nf meta "D:\video.mp4" --media --json`          |
 | `nf prop`    | `nf props`      | 独立单字段读取或属性修改 | `nf prop get "D:\a.txt" accessed_at --json`      |
 | `nf tag`     | `nf tags`       | 标签管理（增删改查）     | `nf tag set "D:\file.txt" "Work" "Important"`    |
@@ -95,8 +102,17 @@ nf cat "D:\LargeFile.log" --offset 100 --limit 200
 # 写入文件
 nf write "D:\output.txt" "Hello NanoFile" --overwrite
 
-# 浏览目录（支持递归）
+# 浏览目录（支持本地、快捷别名、压缩包内部、远程存储及虚拟视图）
 nf ls "D:\Projects" --limit 30 --recursive
+nf ls "desktop://" --json
+nf ls "D:\bundle.zip\docs" --json
+nf ls "recycle://" --json
+
+# 发现可用存储位置
+nf locations --json
+nf tree D:\Project --no-noise --dirs-only
+nf outline D:\Docs\spec.pdf --json
+nf outline D:\Notes\arch.md --section backlinks,relations --json
 ```
 
 ### 3.3 元数据与多媒体探针

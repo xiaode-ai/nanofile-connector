@@ -3,13 +3,17 @@
 When assisting with local file management, lightning filesystem search, or tag organization on Windows:
 
 1. Use the registered NanoFile MCP tools (`nanofile.exe --mcp`):
-   - `search_items`: Fast search across drives for files, folders, or both.
-   - `read_file_content`: Safe text file inspection.
-   - `write_file_content`: Atomic file writing.
+   - `get_folder_tree`: Generate a folder or archive preview directory tree (structured nodes and Unicode box-drawing tree).
+   - `get_file_outline`: Extract document preview catalog/outline and Markdown note expanded sections (outline headings, YAML frontmatter, wikilink/embed/file relations, sibling backlinks, external links, and footnotes; filter via `sections`).
+   - `list_locations`: Discover all browsable drives, quick access folders, cloud drives, network shares, remote servers, WSL distros, portable devices, libraries, and virtual views.
+   - `list_folder_contents`: Browse any physical, UNC/WSL, remote VFS (`ftp://`, `sftp://`, `webdav://`, `smb://`), portable (`::{...}`), archive (`.zip`, `.7z`, `.rar`), library (`.library-ms`), known folder alias (`desktop://`), or virtual view (`thispc://`, `favorites://`, `recent://`, `recycle://`, `tag://`, `apps://`).
+   - `search_items`: Fast search across drives or any virtual/remote/archive directory.
+   - `read_file_content`: Safe text file inspection across local, remote, archive, and portable device files.
+   - `write_file_content`: Atomic file writing across local and remote VFS paths.
    - `get_item_metadata`: Unified property reader (supports `fields` selection and `include_dir_stats`).
    - `get_item_property`: Independent single-field property reader for any item attribute.
    - `set_item_properties`: Safe attribute writer (`is_readonly`, `is_hidden`, `tags`, `shortcut_target`).
-2. Delete operations are performed with `operate_item` and `operation: "recycle"` (or CLI `nf trash`), which moves items safely to the Windows Recycle Bin (restorable). Permanent delete is not supported — never claim otherwise.
+2. Delete & Restore operations: use `operate_item` with `operation: "recycle"` (or CLI `nf trash`) for local items, `"restore"` (or `nf restore`) to restore Recycle Bin items, and `"delete"` only for remote VFS, portable devices, or Recycle Bin cleanup. VIP desktop views (Smart Categories `category://` and Privacy Vault `vault://`) have no AI connector interface.
 3. Safety:
    - Writes to system-critical directories (`C:\Windows`, Startup folder) are blocked at the native engine level.
    - For directories requiring administrator permissions or elevated access, obtain explicit user confirmation before writing or deleting.

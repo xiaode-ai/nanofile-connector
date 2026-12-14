@@ -5,7 +5,9 @@
   "client_connection": {
     "type": "StdioServerParameters",
     "command": "nanofile.exe",
-    "args": ["--mcp"]
+    "args": [
+      "--mcp"
+    ]
   },
   "sub_toolkits": [
     {
@@ -16,8 +18,11 @@
         "batch_operate_items",
         "read_file_content",
         "write_file_content",
+        "list_locations",
         "list_folder_contents",
-        "create_folder"
+        "create_folder",
+        "get_file_outline",
+        "get_folder_tree"
       ]
     },
     {
@@ -53,11 +58,19 @@
     },
     {
       "name": "ApplicationsToolkit",
-      "tools": ["search_apps", "launch_app", "uninstall_app"]
+      "tools": [
+        "search_apps",
+        "launch_app",
+        "uninstall_app"
+      ]
     },
     {
       "name": "FavoritesToolkit",
-      "tools": ["get_favorites", "add_favorite", "remove_favorite"]
+      "tools": [
+        "get_favorites",
+        "add_favorite",
+        "remove_favorite"
+      ]
     }
   ]
 }

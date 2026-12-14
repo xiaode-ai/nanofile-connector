@@ -8,7 +8,7 @@
       "inputSchema": {
         "properties": {
           "directory_path": {
-            "description": "Target folder path if scope is 'directory'.",
+            "description": "Target directory path (local, UNC, WSL, remote VFS URI, WPD path, archive, library, or virtual view URI) when scope is 'directory'.",
             "type": "string"
           },
           "extensions": {
@@ -85,7 +85,7 @@
       "name": "search_items"
     },
     {
-      "description": "Perform safe lifecycle operations on a file or folder: move, copy, rename, or recycle (move to Trash).",
+      "description": "Perform safe lifecycle operations across local, UNC, WSL, remote VFS, archive, portable device (WPD), and Recycle Bin items: move, copy, rename, recycle, restore, or delete (for recycle bin, remote VFS, and WPD).",
       "inputSchema": {
         "properties": {
           "operation": {
@@ -94,16 +94,18 @@
               "move",
               "copy",
               "rename",
-              "recycle"
+              "recycle",
+              "restore",
+              "delete"
             ],
             "type": "string"
           },
           "source_path": {
-            "description": "Absolute path to source file or folder",
+            "description": "Source item path or virtual/remote URI",
             "type": "string"
           },
           "target_path": {
-            "description": "Destination path or new name (required for move, copy, rename)",
+            "description": "Destination path, remote URI, archive target, or new name (required for move, copy, rename)",
             "type": "string"
           }
         },
@@ -116,11 +118,11 @@
       "name": "operate_item"
     },
     {
-      "description": "Perform batch lifecycle operations on multiple files or folders: move, copy, or recycle.",
+      "description": "Perform batch lifecycle operations on multiple items across local, remote, archive, portable device, and Recycle Bin locations: move, copy, recycle, restore, or delete.",
       "inputSchema": {
         "properties": {
           "destination_directory": {
-            "description": "Target folder for move or copy operations",
+            "description": "Target folder path or remote/archive/WPD directory for move or copy operations",
             "type": "string"
           },
           "operation": {
@@ -128,12 +130,14 @@
             "enum": [
               "move",
               "copy",
-              "recycle"
+              "recycle",
+              "restore",
+              "delete"
             ],
             "type": "string"
           },
           "source_paths": {
-            "description": "List of absolute paths",
+            "description": "List of source item paths or virtual/remote URIs",
             "items": {
               "type": "string"
             },
@@ -247,7 +251,83 @@
       "name": "set_file_default_app"
     },
     {
-      "description": "List contents of a folder with size, type info, optional recursion, paging, hidden-item control, and optional property fields.",
+      "description": "Extract the preview catalog / outline / table of contents for a document or source file: PDF bookmarks, Word (DOCX/DOC/ODT/RTF) headings, PPTX/PPT/ODP slide titles & outlines, EPUB/MOBI/AZW3 chapters, Code/Config anchors, and full Markdown note catalog sections (outline headings, YAML frontmatter, local/wikilink/embed relations, sibling backlinks, external links, and footnote citations) across local, remote VFS, WPD, or archive inner files.",
+      "inputSchema": {
+        "properties": {
+          "backlink_dirs": {
+            "description": "Optional additional folder paths or aliases to scan for Markdown backlinks (defaults to the note's parent directory)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "format": {
+            "description": "Output format: 'both' (default), 'json' (structured items), or 'markdown' (nested Markdown outline text)",
+            "enum": [
+              "both",
+              "json",
+              "markdown"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "File path, alias, remote URI, WPD path, or archive inner file path (e.g. bundle.zip\\docs\\guide.pdf)",
+            "type": "string"
+          },
+          "sections": {
+            "description": "Optional catalog sections to return (default ['all']; Markdown notes include outline headings plus frontmatter, relations, backlinks, external_links, and footnotes; pass e.g. ['backlinks'] to query an individual field)",
+            "items": {
+              "enum": [
+                "all",
+                "outline",
+                "frontmatter",
+                "relations",
+                "backlinks",
+                "links",
+                "footnotes"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "get_file_outline"
+    },
+    {
+      "description": "Discover all available file and folder entrypoints including drives, quick access folders, cloud drives, network shares, remote servers (FTP/FTPS/SFTP/WebDAV/SMB), WSL distros, portable devices, libraries, and virtual views.",
+      "inputSchema": {
+        "properties": {
+          "include_counts": {
+            "description": "Attach summary counts per location category (default true)",
+            "type": "boolean"
+          },
+          "kind": {
+            "description": "Filter location category to return (default 'all')",
+            "enum": [
+              "all",
+              "drives",
+              "quick_access",
+              "cloud",
+              "network",
+              "wsl",
+              "portable",
+              "libraries",
+              "virtual"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_locations"
+    },
+    {
+      "description": "List contents of any local, network (UNC/FTP/FTPS/SFTP/WebDAV/SMB), WSL, cloud, portable device, archive (.zip/.7z/.rar), Windows library (.library-ms), known folder alias (desktop://, downloads://, etc.), or virtual view (thispc://, recycle://, recent://, favorites://, tag://, apps://, cloud://, network://, wsl://, wpd://, libraries://) with optional recursion, paging, hidden-item control, and property fields.",
       "inputSchema": {
         "properties": {
           "fields": {
@@ -274,7 +354,7 @@
             "type": "integer"
           },
           "path": {
-            "description": "Absolute directory path",
+            "description": "Directory path, archive path, UNC/WSL path, remote URI, WPD shell path, or virtual view URI",
             "type": "string"
           },
           "recursive": {
@@ -290,11 +370,11 @@
       "name": "list_folder_contents"
     },
     {
-      "description": "Create a directory recursively at the specified path.",
+      "description": "Create a directory recursively at any local, UNC/WSL, known folder alias, or remote VFS path.",
       "inputSchema": {
         "properties": {
           "path": {
-            "description": "Absolute directory path to create",
+            "description": "Directory path or remote URI to create",
             "type": "string"
           }
         },
@@ -330,11 +410,11 @@
       "name": "set_folder_default_app"
     },
     {
-      "description": "Open or reveal a folder using the default configured application or explicitly specified target (nanofile, explorer, terminal, or custom app).",
+      "description": "Open or reveal any physical, remote, portable, archive, or virtual folder using NanoFile, Explorer, Terminal, or a custom app.",
       "inputSchema": {
         "properties": {
           "path": {
-            "description": "Absolute directory path",
+            "description": "Directory path or virtual/remote location URI",
             "type": "string"
           },
           "target": {
@@ -348,6 +428,47 @@
         "type": "object"
       },
       "name": "open_folder"
+    },
+    {
+      "description": "Generate a folder preview directory tree (structured entries and standard Unicode box-drawing tree) for any local, cloud, UNC/WSL, remote VFS (ftp/sftp/webdav/smb), or archive container (.zip/.7z/.rar). Supports depth limiting, directories-only mode, build-noise filtering, and safe VIP view exclusion.",
+      "inputSchema": {
+        "properties": {
+          "exclude_noise": {
+            "description": "Exclude common build/VCS directories like node_modules, .git, target, dist (default false)",
+            "type": "boolean"
+          },
+          "format": {
+            "description": "Output format: 'both' (default), 'json' (entries + stats only), or 'tree' (Unicode box-drawing string)",
+            "enum": [
+              "both",
+              "json",
+              "tree"
+            ],
+            "type": "string"
+          },
+          "include_files": {
+            "description": "Include files in the tree (default true; set false for pure folder structure skeleton)",
+            "type": "boolean"
+          },
+          "max_depth": {
+            "description": "Optional max traversal depth (1 = immediate children only)",
+            "type": "integer"
+          },
+          "max_entries": {
+            "description": "Max entries to scan (default 5000, max 20000)",
+            "type": "integer"
+          },
+          "path": {
+            "description": "Folder or archive path, alias (desktop://, downloads://, ~), UNC/WSL path, or remote URI",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "get_folder_tree"
     },
     {
       "description": "List all existing custom tags across the system along with their usage counts.",

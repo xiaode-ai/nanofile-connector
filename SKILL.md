@@ -15,25 +15,25 @@ description: Connect your AI assistant to NanoFile for high-performance local fi
 
 ## 1. 7 大能力子技能结构
 
-NanoFile MCP 包含 29 个标准工具，检索能力全盘收拢于 `search_items`，属性读取与受控修改支持统一全量与单字段独立调用：
+NanoFile MCP 包含 32 个标准工具，检索能力全盘收拢于 `search_items`，全面支持跨位置浏览、文件夹预览目录树（`get_folder_tree`）及全格式文档大纲抽取（`get_file_outline`），属性读取与受控修改支持统一全量与单字段独立调用（智能分类与隐私保险箱等 VIP 页面视图不接入 AI 接口）：
 
 ```
 nanofile-connector/
 ├── skills/
-│   ├── items/       # 1. 项目读写 (3 工具) - 全能检索 (支持类型/扩展名/体积/属性字段) 与基础操作
+│   ├── items/       # 1. 项目读写 (3 工具) - 全能检索 (支持类型/扩展名/体积/属性字段) 与跨端生命周期操作
 │   ├── files/       # 2. 文件读写 (5 工具) - 文本读写、打开方式与应用启动
-│   ├── folders/     # 3. 文件夹读写 (5 工具) - 层级遍历、递归创建、默认打开方式
+│   ├── folders/     # 3. 文件夹读写 (6 工具) - 全位置发现、全目录/虚拟视图遍历、递归创建、默认打开方式
 │   ├── tags/        # 4. 标签读写 (6 工具) - 标签列表管理、重命名、删除、单项标签绑定
 │   ├── metadata/    # 5. 属性读写 (4 工具) - 统一全量属性、独立单字段查询、媒体/3D/文档解析与属性修改
 │   ├── apps/        # 6. 应用程序读写 (3 工具) - 系统应用枚举、安全启动、合规卸载
 │   └── favorites/   # 7. 收藏夹读写 (3 工具) - 快速访问与目录收藏管理
 ```
 
-|   #   | 能力域           | 专项子技能                                      | 核心工具清单                                                                                               | 工具数 |
-| :---: | :--------------- | :---------------------------------------------- | :--------------------------------------------------------------------------------------------------------- | :----: |
-| **1** | **项目读写**     | [`skills/items`](skills/items/SKILL.md)         | `search_items`, `operate_item`, `batch_operate_items`                                                      |   3    |
-| **2** | **文件读写**     | [`skills/files`](skills/files/SKILL.md)         | `read_file_content`, `write_file_content`, `open_file`, `get_file_default_app`, `set_file_default_app`     |   5    |
-| **3** | **文件夹读写**   | [`skills/folders`](skills/folders/SKILL.md)     | `list_folder_contents`, `create_folder`, `get_folder_default_app`, `set_folder_default_app`, `open_folder` |   5    |
+|   #   | 能力域           | 专项子技能                                      | 核心工具清单                                                                                                                 | 工具数 |
+| :---: | :--------------- | :---------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- | :----: |
+| **1** | **项目读写**     | [`skills/items`](skills/items/SKILL.md)         | `search_items`, `operate_item`, `batch_operate_items`                                                                        |   3    |
+| **2** | **文件读写**     | [`skills/files`](skills/files/SKILL.md)         | `read_file_content`, `write_file_content`, `get_file_outline`, `open_file`, `get_file_default_app`, `set_file_default_app`   |   6    |
+| **3** | **文件夹读写**   | [`skills/folders`](skills/folders/SKILL.md)     | `list_locations`, `list_folder_contents`, `get_folder_tree`, `create_folder`, `get_folder_default_app`, `set_folder_default_app`, `open_folder` |   7    |
 | **4** | **标签读写**     | [`skills/tags`](skills/tags/SKILL.md)           | `list_all_tags`, `delete_tag`, `rename_tag`, `get_item_tags`, `set_item_tags`, `remove_item_tags`          |   6    |
 | **5** | **属性读写**     | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata`, `get_item_property`, `get_media_metadata`, `set_item_properties`                      |   4    |
 | **6** | **应用程序读写** | [`skills/apps`](skills/apps/SKILL.md)           | `search_apps`, `launch_app`, `uninstall_app`                                                               |   3    |
@@ -77,8 +77,12 @@ NanoFile 提供全原生命令行工具 `nf`（等价别名 `nanofile-cli`），
 # 极速全盘搜索
 nf search "quarterly_report" --ext pdf --limit 10
 
-# 查看目录内容
+# 发现全部可用驱动器与虚拟位置入口
+nf locations --json
+
+# 查看目录或虚拟视图内容（支持 thispc://、desktop://、ftp://、压缩包、recycle:// 等）
 nf ls "D:\Projects" --limit 20
+nf ls "desktop://" --json
 
 # 读取文件内容
 nf cat "D:\Projects\config.json"
@@ -98,29 +102,32 @@ nf tools --json
 
 ---
 
-## 5. 全量工具速查 (29 个 Tools)
+## 5. 全量工具速查 (32 个 Tools)
 
 ### 1. 项目读写 (`skills/items`)
 
-- `search_items`：**全能检索**。全局、常用或目录检索文件/文件夹；支持 `item_type`（all/file/folder）及 `extensions` 扩展名后缀过滤。
-- `operate_item`：移动、复制、重命名或移入回收站。
-- `batch_operate_items`：批量移动、复制或移入回收站。
+- `search_items`：**全能检索**。全局、常用或指定目录（含物理、远程、便携设备、压缩包与虚拟视图）检索文件/文件夹；支持 `item_type`（all/file/folder）及 `extensions` 扩展名后缀过滤。
+- `operate_item`：跨本地、网络共享、远程 VFS、压缩包、便携设备与回收站执行移动、复制、重命名、移入回收站（`recycle`）、还原（`restore`）或受控删除（`delete`）。
+- `batch_operate_items`：批量执行移动、复制、移入回收站、还原或受控删除。
 
 ### 2. 文件读写 (`skills/files`)
 
-- `read_file_content`：读取 UTF-8 文本内容（默认全量读取，支持可选最大字符保护）。
-- `write_file_content`：创建或覆盖写入文本文件。
-- `open_file`：使用默认程序或指定应用打开文件。
+- `read_file_content`：读取 UTF-8 文本内容（默认全量读取，支持可选字符限制，覆盖本地、压缩包内部、远程 VFS 与便携设备文件）。
+- `write_file_content`：创建或覆盖写入文本文件（支持本地、快捷别名与远程 VFS 上传）。
+- `open_file`：使用默认程序或指定应用打开本地、远程、压缩包内或便携设备文件。
 - `get_file_default_app`：读取扩展名或文件的默认打开程序。
 - `set_file_default_app`：设置扩展名的默认打开程序。
+- `get_file_outline`：抽取文件预览目录与笔记扩展字段（PDF 书签、Word 标题、PPT 大纲、电子书章节、源码结构，以及 Markdown 笔记的 `frontmatter`、`relations` 正向关联、`backlinks` 反向链接、`external_links` 外链与 `footnotes` 脚注；支持 `sections` 单字段查询与 `backlink_dirs` 扫描范围）。
 
 ### 3. 文件夹读写 (`skills/folders`)
 
-- `list_folder_contents`：列出指定目录的直接子项目。
-- `create_folder`：递归创建多级目录。
+- `list_locations`：一次发现本机所有驱动器、快捷访问目录、云盘、网络共享、远程服务器、WSL 发行版、便携设备、Windows 文件库与虚拟视图入口。
+- `list_folder_contents`：列出任意本地、UNC/WSL、远程协议、便携设备、压缩包、文件库或虚拟视图目录的子项目。
+- `create_folder`：递归创建本地、UNC/WSL、快捷别名与远程协议目录。
 - `get_folder_default_app`：读取文件夹当前的默认打开方式。
 - `set_folder_default_app`：设置文件夹默认打开方式（nanofile / explorer / terminal / 自定义应用）。
-- `open_folder`：使用默认打开方式或指定工具打开目录。
+- `open_folder`：使用默认打开方式或指定工具打开任意物理或虚拟目录。
+- `get_folder_tree`：生成本地、云盘、UNC/WSL、远程存储或压缩包预览目录树（结构化节点与 Unicode 盒线树，支持深度、纯目录与去噪控制）。
 
 ### 4. 标签读写 (`skills/tags`)
 

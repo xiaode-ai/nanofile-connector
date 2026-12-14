@@ -18,6 +18,9 @@ tools:
   - tools/open_file.yaml
   - tools/get_file_default_app.yaml
   - tools/set_file_default_app.yaml
+  - tools/list_locations.yaml
+  - tools/get_folder_tree.yaml
+  - tools/get_file_outline.yaml
   - tools/list_folder_contents.yaml
   - tools/create_folder.yaml
   - tools/get_folder_default_app.yaml

@@ -1,6 +1,6 @@
 ---
 name: nanofile-items
-description: Universal item search and lifecycle operations (move, copy, rename, recycle) across files and folders using NanoFile.
+description: Universal item search and cross-location lifecycle operations (move, copy, rename, recycle, restore, remote/portable delete) across files, folders, archives, remote storage, portable devices, and virtual views using NanoFile.
 ---
 
 # NanoFile 项目读写技能 (Item Management)
@@ -63,11 +63,11 @@ description: Universal item search and lifecycle operations (move, copy, rename,
 
 ### 2. `operate_item`
 
-对单个文件或文件夹执行安全的移动、复制、重命名或移入回收站。
+对单个项目执行移动、复制、重命名、安全移入回收站（`recycle`）、从回收站还原（`restore`），或在远程 VFS / 便携设备 / 回收站内执行受控删除（`delete`）；同步支持压缩包内文件提取复制（`archive.zip\file` -> 本地）与入包添加（本地 -> `archive.zip`）。
 
 ```json
 {
-  "operation": "recycle", // "move" | "copy" | "rename" | "recycle"
+  "operation": "recycle", // "move" | "copy" | "rename" | "recycle" | "restore" | "delete"
   "source_path": "C:\\Users\\Username\\Documents\\draft.docx",
   "target_path": "C:\\Users\\Username\\Documents\\archived.docx" // move/copy/rename 时需要
 }
@@ -75,17 +75,16 @@ description: Universal item search and lifecycle operations (move, copy, rename,
 
 > **安全策略**：
 >
-> - `recycle` 操作将项目移入 Windows 回收站，绝不物理直删，可随时还原，无需二次确认。
-> - 系统关键目录（如 `C:\Windows`、启动项等）受底层保护，禁止任何修改操作。
-> - 操作涉及需管理员或特殊权限的受保护目录时，遵循与 GUI 相同机制，需获得用户显式二次确认。
+> - 本地普通文件/目录删除统一走 `recycle`（移入 Windows 回收站），普通本地路径拒绝直接 `delete`；仅回收站内条目、远程存储或便携设备项允许 `delete`。
+> - 回收站内条目可通过 `restore` 一键还原至原位置；系统关键目录（`C:\Windows`、启动项）及智能分类（`category://`）、隐私保险箱（`vault://`）等 VIP 专属视图不提供 AI 接口接入。
 
 ### 3. `batch_operate_items`
 
-批量移动、复制或删除多个项目。
+批量移动、复制、移入回收站、还原或受控删除多个项目；目标目录支持本地路径、快捷别名、远程协议、压缩包及便携设备路径。
 
 ```json
 {
-  "operation": "move", // "move" | "copy" | "recycle"
+  "operation": "move", // "move" | "copy" | "recycle" | "restore" | "delete"
   "source_paths": ["D:\\Data\\file1.txt", "D:\\Data\\file2.txt"],
   "destination_directory": "D:\\Backup"
 }

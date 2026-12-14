@@ -6,20 +6,24 @@ NanoFile is a high-performance local file manager on Windows.
 
 ## Guidelines for Using NanoFile Tools
 
-1. **Search Efficiency**:
+1. **Location Discovery & Search Efficiency**:
+   - Call `get_folder_tree` to preview folder or archive directory structures (with optional depth, directories-only, and build-noise filters) and `get_file_outline` to extract document outlines and full Markdown note catalog sections (outline, frontmatter, relations, backlinks, links, footnotes; configurable via `sections`).
+   - Call `list_locations` to discover all available drives, quick access folders (`desktop://`, `downloads://`, etc.), cloud drives, network shares, remote servers (`ftp://`/`sftp://`/`webdav://`/`smb://`), WSL distros, portable devices (`::{...}`), Windows libraries, and virtual views (`thispc://`, `favorites://`, `recent://`, `recycle://`, `tag://`, `apps://`).
    - For fast path lookup across whole drives, use `search_items` with `mode: "auto"`.
-   - To search within a specific workspace or project directory, specify `scope: "directory"` and supply `directory_path: "<absolute_path>"`.
+   - To search within a specific directory, archive, remote URI, or virtual location, specify `scope: "directory"` and supply `directory_path`.
 
 2. **Reading & Writing**:
-   - Use `read_file_content` to inspect file contents without spawning shell commands.
-   - Use `write_file_content` for atomic UTF-8 writes.
+   - Use `list_folder_contents` to list any physical, remote, archive, library, portable device, or virtual view directory.
+   - Use `read_file_content` to inspect local, remote, archive, or portable device text files without spawning shell commands.
+   - Use `write_file_content` for atomic UTF-8 writes on local or remote VFS paths.
    - When inspecting folder sizes or attributes, use `get_item_metadata` (supports `fields` selection or full attributes) or `get_item_property` for any single property field independently, and `set_item_properties` for safe writable attributes.
 
 3. **Tags & Categorization**:
    - Use `list_all_tags`, `get_item_tags`, and `set_item_tags` to organize resources for the user.
 
 4. **Safety & Destructive Actions**:
-   - `operate_item` with `operation: "recycle"` moves items safely to the Windows Recycle Bin (restorable). It is the only deletion path — the tool does not support permanent delete.
+   - `operate_item` with `operation: "recycle"` moves local items safely to the Windows Recycle Bin (`operation: "restore"` restores from Recycle Bin). `operation: "delete"` is permitted only for remote VFS, WPD portable devices, and Recycle Bin cleanup — local permanent delete is blocked.
+   - **VIP Views Excluded**: Smart Categories (`category://`) and Privacy Vault (`vault://`) have no AI connector interface.
    - **System Critical Directories**: Operations modifying system critical directories (e.g., `C:\Windows`, Startup folder) are strictly blocked at the native engine level.
    - **Privileged Directories**: For directories requiring administrator permissions or elevated access, you MUST obtain explicit user confirmation before any write, permission change, or delete — mirroring the desktop GUI security experience.
    - **Sensitive Data**: Do not read or exfiltrate credential/key material (e.g. `.ssh` private keys, `.env` files, token stores) via `read_file_content` unless the user explicitly asks for that specific file.

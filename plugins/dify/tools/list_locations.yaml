@@ -1,0 +1,73 @@
+identity:
+  name: list_locations
+  author: NanoFile Team
+  label:
+    en_US: List Browsable Locations
+    zh_Hans: 发现可浏览目录位置
+description:
+  human:
+    en_US: "Discover all available drives, quick access folders, cloud drives, network shares, remote servers, WSL distros, portable devices, libraries, and virtual views."
+    zh_Hans: "一次发现本机全部驱动器、快捷访问、云盘、网盘、远程协议、WSL、便携设备、文件库与虚拟视图入口。"
+  llm: "Discover all browsable storage and virtual directory locations on the system before listing or searching across non-local locations."
+parameters:
+  - name: kind
+    type: select
+    required: false
+    form: llm
+    default: all
+    label:
+      en_US: Location Kind
+      zh_Hans: 位置分类
+    human_description:
+      en_US: "Optional category filter."
+      zh_Hans: "可选按位置分类过滤。"
+    llm_description: "Optional filter: all, drives, quick_access, cloud, network, wsl, portable, libraries, or virtual."
+    options:
+      - value: all
+        label:
+          en_US: All Locations
+          zh_Hans: 全部位置
+      - value: drives
+        label:
+          en_US: Local & Removable Drives
+          zh_Hans: 本地与可移动磁盘
+      - value: quick_access
+        label:
+          en_US: Quick Access Folders
+          zh_Hans: 快捷访问目录
+      - value: cloud
+        label:
+          en_US: Cloud Drives
+          zh_Hans: 云盘
+      - value: network
+        label:
+          en_US: Network & Remote VFS
+          zh_Hans: 网络与远程协议
+      - value: wsl
+        label:
+          en_US: WSL Distros
+          zh_Hans: WSL 发行版
+      - value: portable
+        label:
+          en_US: Portable Devices (WPD)
+          zh_Hans: 便携设备
+      - value: libraries
+        label:
+          en_US: Windows Libraries
+          zh_Hans: Windows 文件库
+      - value: virtual
+        label:
+          en_US: Virtual Views
+          zh_Hans: 内置虚拟视图
+  - name: include_counts
+    type: boolean
+    required: false
+    form: llm
+    default: true
+    label:
+      en_US: Include Counts
+      zh_Hans: 附带分类统计
+    human_description:
+      en_US: "Include item count per category."
+      zh_Hans: "是否附带各类位置数量统计。"
+    llm_description: "Set to true to return category counts summary (default true)."

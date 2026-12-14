@@ -4,7 +4,9 @@
   "description": "NanoFile High-Performance Native Command-Line Interface",
   "version": "1.0.52",
   "binary": "nf.exe",
-  "aliases": ["nanofile-cli.exe"],
+  "aliases": [
+    "nanofile-cli.exe"
+  ],
   "commands": [
     {
       "name": "search",
@@ -81,6 +83,34 @@
       ]
     },
     {
+      "name": "outline",
+      "alias": "catalog, toc",
+      "description": "Extract file preview catalog/outline & Markdown note catalog fields (frontmatter, relations, backlinks, links, footnotes)",
+      "usage": "nf outline <path> [--section <all|outline|frontmatter|relations|backlinks|links|footnotes>] [--backlink-dir <dir>] [--format <both|json|markdown>] [--json]",
+      "options": [
+        {
+          "name": "--section <sec>",
+          "description": "Comma-separated sections: all, outline, frontmatter, relations, backlinks, links, footnotes",
+          "type": "string"
+        },
+        {
+          "name": "--backlink-dir <dir>",
+          "description": "Additional folder path(s) to scan for Markdown backlinks",
+          "type": "string"
+        },
+        {
+          "name": "--format <fmt>",
+          "description": "both | json | markdown",
+          "type": "string"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
       "name": "write",
       "description": "Write or overwrite UTF-8 content to a file",
       "options": [
@@ -104,7 +134,7 @@
     {
       "name": "ls",
       "alias": "list",
-      "description": "List directory entries",
+      "description": "List entries in any physical, UNC, WSL, cloud, remote VFS, portable device, archive, library, or virtual view directory",
       "options": [
         {
           "name": "--recursive",
@@ -129,6 +159,66 @@
         {
           "name": "--fields",
           "description": "Comma-separated extra property fields (or 'all') to attach",
+          "type": "string"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "locations",
+      "alias": "drives",
+      "description": "Discover all browsable drives, quick access folders, cloud drives, network shares, remote servers, WSL distros, portable devices, libraries, and virtual views",
+      "options": [
+        {
+          "name": "--kind",
+          "description": "Category filter (all, drives, quick_access, cloud, network, wsl, portable, libraries, virtual)",
+          "type": "string"
+        },
+        {
+          "name": "--no-counts",
+          "description": "Omit category counts summary",
+          "type": "boolean"
+        },
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "alias": "folder-tree",
+      "description": "Generate a folder preview directory tree and standard Unicode box-drawing tree across local, cloud, UNC/WSL, remote VFS, or archive containers",
+      "usage": "nf tree <path> [--depth <n>] [--dirs-only] [--no-noise] [--limit <n>] [--format <both|json|tree>] [--json]",
+      "options": [
+        {
+          "name": "--depth <n>",
+          "description": "Maximum traversal depth",
+          "type": "number"
+        },
+        {
+          "name": "--dirs-only",
+          "description": "Exclude files and keep folders only",
+          "type": "boolean"
+        },
+        {
+          "name": "--no-noise",
+          "description": "Exclude build/VCS noise directories",
+          "type": "boolean"
+        },
+        {
+          "name": "--limit <n>",
+          "description": "Max entries (default 5000, max 20000)",
+          "type": "number"
+        },
+        {
+          "name": "--format <fmt>",
+          "description": "both | json | tree",
           "type": "string"
         },
         {
@@ -212,9 +302,20 @@
       ]
     },
     {
+      "name": "restore",
+      "description": "Restore a deleted item from the Windows Recycle Bin",
+      "options": [
+        {
+          "name": "--json",
+          "description": "Output structured JSON format",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
       "name": "rm",
       "alias": "delete",
-      "description": "Move a file or directory to Windows Recycle Bin",
+      "description": "Move local item to Recycle Bin or delete remote/WPD/Recycle Bin item",
       "options": [
         {
           "name": "--json",
@@ -259,7 +360,11 @@
       "name": "prop",
       "alias": "props",
       "description": "Inspect or update individual or unified item properties",
-      "subcommands": ["get", "all", "set"],
+      "subcommands": [
+        "get",
+        "all",
+        "set"
+      ],
       "options": [
         {
           "name": "--readonly",
@@ -292,7 +397,14 @@
       "name": "tag",
       "alias": "tags",
       "description": "Manage custom tags for files and folders",
-      "subcommands": ["list", "get", "set", "remove", "rename", "delete"],
+      "subcommands": [
+        "list",
+        "get",
+        "set",
+        "remove",
+        "rename",
+        "delete"
+      ],
       "options": [
         {
           "name": "--json",
@@ -305,7 +417,11 @@
       "name": "fav",
       "alias": "favorites",
       "description": "Manage user bookmarked locations and quick access folders",
-      "subcommands": ["list", "add", "remove"],
+      "subcommands": [
+        "list",
+        "add",
+        "remove"
+      ],
       "options": [
         {
           "name": "--json",
@@ -318,7 +434,11 @@
       "name": "app",
       "alias": "apps",
       "description": "Search, launch or manage installed applications",
-      "subcommands": ["list", "run", "uninstall"],
+      "subcommands": [
+        "list",
+        "run",
+        "uninstall"
+      ],
       "options": [
         {
           "name": "--json",

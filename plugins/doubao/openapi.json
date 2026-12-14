@@ -203,11 +203,50 @@
         }
       }
     },
+    "/api/folders/locations": {
+      "post": {
+        "operationId": "list_locations",
+        "summary": "发现本机全量可浏览目录位置",
+        "description": "发现全部磁盘驱动器、快捷访问、云盘、网络共享、远程协议、WSL 发行版、便携设备、文件库与虚拟视图。",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "description": "按分类筛选（all/drives/quick_access/cloud/network/wsl/portable/libraries/virtual）"
+                  },
+                  "include_counts": {
+                    "type": "boolean",
+                    "description": "是否返回各分类计数汇总"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "可浏览目录位置清单",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/folders/list": {
       "post": {
         "operationId": "list_folder_contents",
-        "summary": "列出文件夹下子项目",
-        "description": "列出指定文件夹下的直接子文件与子文件夹列表。",
+        "summary": "列出任意目录或虚拟视图子项目",
+        "description": "列出物理、UNC、WSL、远程 VFS、便携设备、压缩包、文件库或虚拟视图目录条目。",
         "requestBody": {
           "required": true,
           "content": {
@@ -514,6 +553,117 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/tools/get_folder_tree": {
+      "post": {
+        "operationId": "get_folder_tree",
+        "summary": "生成文件夹或压缩包预览目录树（含盒线树与统计）",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "目标文件夹或压缩包路径"
+                  },
+                  "max_depth": {
+                    "type": "integer",
+                    "description": "可选最大遍历深度"
+                  },
+                  "include_files": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "exclude_noise": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "both",
+                      "json",
+                      "tree"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "目录树结构与盒线文本"
+          }
+        }
+      }
+    },
+    "/tools/get_file_outline": {
+      "post": {
+        "operationId": "get_file_outline",
+        "summary": "提取文件预览目录大纲（PDF书签/Office/PPT/电子书/Markdown/源码）",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "目标文件路径（含远程/WPD/压缩包内文件）"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "both",
+                      "json",
+                      "markdown"
+                    ]
+                  },
+                  "sections": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "outline",
+                        "frontmatter",
+                        "relations",
+                        "backlinks",
+                        "links",
+                        "footnotes"
+                      ]
+                    },
+                    "description": "按需提取大纲、YAML头信息、正向关联、反向链接、外链或脚注"
+                  },
+                  "backlink_dirs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "附加反向链接扫描目录"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "结构化大纲条目与 Markdown 文本"
           }
         }
       }

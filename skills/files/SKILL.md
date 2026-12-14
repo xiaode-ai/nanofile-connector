@@ -1,6 +1,6 @@
 ---
 name: nanofile-files
-description: Dedicated file search, UTF-8 text content reading/writing, and file opening/default app management using NanoFile.
+description: File content reading/writing, file preview outline/catalog extraction (PDF, Office, PPT, Ebook, Markdown, Code/Config), and opening/default app management using NanoFile.
 ---
 
 # NanoFile 文件读写技能 (File Management)
@@ -13,9 +13,10 @@ description: Dedicated file search, UTF-8 text content reading/writing, and file
 - 用户需要新建或覆写文本文件内容。
 - 用户需要获取指定扩展名或文件的默认打开程序。
 - 用户需要设置指定扩展名的默认打开程序。
+- 用户需要提取文档预览目录/大纲（PDF 书签页码、Word 标题、PPT 幻灯片大纲、电子书目录、Markdown 与源码/配置结构锚点）。
 - 用户需要调用系统默认程序或指定应用程序打开文件。
 
-## 包含工具 (5 个)
+## 包含工具 (6 个)
 
 ### 2. `read_file_content`
 
@@ -39,7 +40,19 @@ description: Dedicated file search, UTF-8 text content reading/writing, and file
 }
 ```
 
-### 4. `open_file`
+### 4. `get_file_outline`
+
+提取文件预览目录 / 文档大纲（别名 `get_file_catalog`，支持本地、快捷别名、远程 VFS、WPD 与压缩包内部文件，严格排除表格/数据库与 VIP 视图）。对于 Markdown 笔记（`.md`/`.markdown`/`.mdx`），默认统一返回 `items` 大纲与展开目录其余全部扩展字段：`frontmatter`（YAML 头信息）、`relations`（正向关联文件与 `[[双链]]`/`![[嵌入]]`）、`backlinks`（同目录及 `backlink_dirs` 反向链接）、`external_links`（外链清单）与 `footnotes`（脚注引用）；也可传入 `sections` 独立获取任意单个字段：
+
+```json
+{
+  "path": "C:\\Users\\Username\\Notes\\design.md",
+  "sections": ["backlinks", "relations"],
+  "format": "both"
+}
+```
+
+### 5. `open_file`
 
 通过系统默认关联程序或指定程序打开文件。
 

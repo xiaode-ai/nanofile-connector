@@ -1,0 +1,59 @@
+identity:
+  name: get_file_outline
+  author: NanoFile Team
+  label:
+    en_US: Get File Outline
+    zh_Hans: 提取文件预览目录大纲
+description:
+  human:
+    en_US: "Extract document outline, bookmarks, slide titles, ebook chapters, or code/config symbols from previewable files."
+    zh_Hans: "提取 PDF 书签页码、Word 标题、PPT 幻灯片大纲、电子书章节与 Markdown/源码/配置预览目录。"
+  llm: "Extract the preview catalog / table of contents / outline (PDF bookmarks, DOCX/DOC/ODT headings, PPTX/PPT/ODP slide outlines, EPUB/MOBI chapters, Markdown headings, and Code/Config symbols) for local, remote VFS, WPD, or archive inner files."
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: File Path
+      zh_Hans: 文件路径
+    human_description:
+      en_US: "File path, alias, remote URI, WPD path, or archive inner file."
+      zh_Hans: "文件路径、快捷别名、远程 URI、便携设备路径或压缩包内文件路径。"
+    llm_description: "Target file path or URI (archives inner files like bundle.zip\\docs\\guide.pdf supported)."
+  - name: sections
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Catalog Sections
+      zh_Hans: 提取目录字段范围
+    human_description:
+      en_US: "Comma-separated: all, outline, frontmatter, relations, backlinks, links, footnotes."
+      zh_Hans: "可选逗号分隔字段（all、outline、frontmatter、relations、backlinks、links、footnotes）。"
+    llm_description: "Optional filter for note catalog sections (e.g. 'backlinks', 'relations,footnotes', or 'all')."
+  - name: format
+    type: select
+    required: false
+    form: llm
+    default: both
+    label:
+      en_US: Output Format
+      zh_Hans: 输出格式
+    human_description:
+      en_US: "Return both, json, or markdown outline."
+      zh_Hans: "输出格式：both、json 或 markdown。"
+    llm_description: "Output format: 'both' (default), 'json', or 'markdown'."
+    options:
+      - value: both
+        label:
+          en_US: Both (JSON + Markdown)
+          zh_Hans: 全部输出
+      - value: markdown
+        label:
+          en_US: Markdown Outline Only
+          zh_Hans: 仅 Markdown 大纲
+      - value: json
+        label:
+          en_US: Structured Items Only
+          zh_Hans: 仅结构化条目

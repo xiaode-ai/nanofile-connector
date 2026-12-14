@@ -32,13 +32,13 @@
     {
       "id": "files",
       "name": "File Operations",
-      "tools": 5,
+      "tools": 6,
       "skill": "../skills/files/SKILL.md"
     },
     {
       "id": "folders",
-      "name": "Folder Operations",
-      "tools": 5,
+      "name": "Folder Operations & Locations",
+      "tools": 7,
       "skill": "../skills/folders/SKILL.md"
     },
     {
@@ -66,7 +66,7 @@
       "skill": "../skills/favorites/SKILL.md"
     }
   ],
-  "toolCount": 29,
+  "toolCount": 32,
   "pluginIntegrations": {
     "smithery_mcp": "../smithery.yaml",
     "antigravity_claude": "../plugin.json",
