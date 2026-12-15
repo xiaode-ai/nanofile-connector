@@ -106,7 +106,7 @@ nf tools --json
 
 ### 1. 项目读写 (`skills/items`)
 
-- `search_items`：**全能检索**。全局、常用或指定目录（含物理、远程、便携设备、压缩包与虚拟视图）检索文件/文件夹；支持 `item_type`（all/file/folder）及 `extensions` 扩展名后缀过滤。
+- `search_items`：**全能检索**。全局、常用或指定目录（含物理、远程、便携设备、压缩包与虚拟视图）检索文件/文件夹；支持 `item_type`（all/file/folder）、`extensions` 扩展名后缀过滤，以及通过 `search_target: "content"` 对纯文本、代码、Office 与 PDF 进行全文内容搜索并返回高亮摘要片段与行号。
 - `operate_item`：跨本地、网络共享、远程 VFS、压缩包、便携设备与回收站执行移动、复制、重命名、移入回收站（`recycle`）、还原（`restore`）或受控删除（`delete`）。
 - `batch_operate_items`：批量执行移动、复制、移入回收站、还原或受控删除。
 

@@ -97,7 +97,10 @@ nf search "report" --ext pdf --type file --limit 5
 # 3. 限定父目录范围检索
 nf search "readme" --path "D:\Projects"
 
-# 4. 结构化 JSON 输出（供自动化脚本消费）
+# 4. 正文内容全文检索（纯文本、代码、Office 与 PDF）
+nf search "预算审批" --content --path "D:\Docs"
+
+# 5. 结构化 JSON 输出（供自动化脚本消费）
 nf search "project" --json
 ```
 

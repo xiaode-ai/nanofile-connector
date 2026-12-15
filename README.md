@@ -173,6 +173,7 @@ Copy-Item .\nanofile-cli.exe "$env:LOCALAPPDATA\Microsoft\WindowsApps\"
 `WindowsApps` 默认已在系统 PATH 中；未复制时请在 `cli/` 目录下使用 `.\nf.exe`。以下命令中的裸 `nf` 均假定已完成上述任一安装方式。
 
 - **毫秒级全盘极速检索**：`nf search "财务报表" --ext xlsx --limit 10`
+- **文档正文全文检索**：`nf search "季度预算" --content --path "D:\Docs" --limit 10`
 - **读取文件内容**：`nf cat "D:\docs\config.json" --limit 500`
 - **写入文件内容**：`nf write "D:\test.txt" "hello" --overwrite`
 - **浏览目录**：`nf ls "D:\Projects" --limit 20`
@@ -306,6 +307,9 @@ Open a new terminal and verify with `nf version`; `(Get-Command nf).Source` shou
 ```bash
 # Instant whole-disk search
 nf search "quarterly_report" --ext pdf --limit 10
+
+# Full-text content search across text, code, Office, and PDF documents
+nf search "quarterly budget" --content --path "D:\Docs" --limit 10
 
 # Read file contents
 nf cat "D:\Projects\config.json"

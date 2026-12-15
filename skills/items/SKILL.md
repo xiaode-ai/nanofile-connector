@@ -30,6 +30,7 @@ description: Universal item search and cross-location lifecycle operations (move
 ```json
 {
   "query": "invoice_2026",
+  "search_target": "name", // "name" (按名称/路径检索，默认) | "content" (检索纯文本/代码/Office/PDF正文内容并返回摘要与行号)
   "item_type": "all", // "all" (搜索项目：包含文件与文件夹，默认) | "file" (搜索文件：仅文件) | "folder" (搜索文件夹：仅文件夹)
   "extensions": ["pdf", "xlsx"], // 可选，限定扩展名（如仅搜指定后缀文件）
   "scope": "common", // "common" (常用，默认) | "global" (全局全盘) | "directory" (目录)

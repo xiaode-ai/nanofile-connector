@@ -54,6 +54,11 @@
           "type": "string"
         },
         {
+          "name": "--content",
+          "description": "Search inside file contents (text, code, Office, and PDF documents) instead of filenames only",
+          "type": "boolean"
+        },
+        {
           "name": "--json",
           "description": "Output structured JSON format",
           "type": "boolean"
