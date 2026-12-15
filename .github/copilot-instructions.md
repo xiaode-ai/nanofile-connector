@@ -19,5 +19,5 @@ When assisting with local file management, lightning filesystem search, or tag o
    - For directories requiring administrator permissions or elevated access, obtain explicit user confirmation before writing or deleting.
    - Do not read credential/key material (`.ssh` private keys, `.env` files, token stores) unless the user explicitly asks for that specific file.
 4. **Release & Commit Workflow**:
-   - Every commit and release must use `node scripts/bump_version.mjs "<commit message>"` (or `npm run release "<commit message>"`).
-   - This automatically increments versions across all manifests (`plugin.json`, `plugins/manifest.json`, `.claude-plugin`, `.codex-plugin`, `plugins/doubao`, `package.json`), creates local Git tag, pushes to origin `main` and origin tag, and creates GitHub Release.
+   - Local releases can run `node scripts/bump_version.mjs "<commit message>"` (or `npm run release "<commit message>"`) to bump all 8 manifests (`plugin.json`, `plugins/manifest.json`, `.claude-plugin`, `.codex-plugin`, `plugins/doubao`, `package.json`), commit, tag, atomically push `main` and the tag, and create the GitHub Release.
+   - Pushing directly to `main` (or merging a PR) without manually bumping manifests also triggers `.github/workflows/release.yml`, which automatically bumps all 8 manifests to the next version, commits, creates the `v*` tag, pushes both, and publishes the GitHub Release.

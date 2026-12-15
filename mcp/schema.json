@@ -75,6 +75,14 @@
               "directory"
             ],
             "type": "string"
+          },
+          "search_target": {
+            "description": "Search target: 'name' (filename and path matching, default) or 'content' (search inside text, code, Office, and PDF documents with context snippets).",
+            "enum": [
+              "name",
+              "content"
+            ],
+            "type": "string"
           }
         },
         "required": [

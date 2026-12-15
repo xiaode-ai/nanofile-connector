@@ -7,13 +7,37 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      bump_type:
+        description: 'Auto bump level when creating a new version (patch / minor / major)'
+        required: false
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      version:
+        description: 'Optional explicit version (e.g. 1.0.11); leave empty for automatic increment'
+        required: false
+        default: ''
+        type: string
+      force_bump:
+        description: 'Force bumping a new version even if HEAD already has a v* tag'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: nanofile-connector-release
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   release:
-    name: GitHub Release
+    name: Auto Version, Tag & Release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,39 +45,143 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Determine Tag
-        id: get_tag
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch all tags
+        run: git fetch --tags --force origin
+
+      - name: Determine release action and version
+        id: plan
         run: |
           if [[ "${{ github.ref }}" == refs/tags/* ]]; then
             TAG="${{ github.ref_name }}"
-          else
-            VERSION=$(jq -r '.version' plugin.json)
-            TAG="v$VERSION"
+            echo "mode=release_only" >> "$GITHUB_OUTPUT"
+            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          echo "tag=$TAG" >> $GITHUB_OUTPUT
 
-      - name: Create Git Tag if missing
+          EXPLICIT_VER="${{ inputs.version }}"
+          EXPLICIT_VER="${EXPLICIT_VER#v}"
+          BUMP_TYPE="${{ inputs.bump_type }}"
+          if [[ -z "$BUMP_TYPE" ]]; then
+            BUMP_TYPE="patch"
+          fi
+
+          PLUGIN_VERSION=$(node -e "console.log(JSON.parse(require('fs').readFileSync('plugin.json','utf8')).version)")
+          PLUGIN_TAG="v${PLUGIN_VERSION}"
+          HEAD_TAGS=$(git tag --points-at HEAD 'v*')
+          LAST_MSG=$(git log -1 --pretty=%s)
+
+          if [[ -n "$EXPLICIT_VER" ]]; then
+            TARGET_TAG="v${EXPLICIT_VER}"
+            if git ls-remote --tags origin "refs/tags/${TARGET_TAG}" | grep -q "${TARGET_TAG}"; then
+              echo "Tag ${TARGET_TAG} already exists on remote; verifying release only."
+              echo "mode=release_only" >> "$GITHUB_OUTPUT"
+              echo "tag=${TARGET_TAG}" >> "$GITHUB_OUTPUT"
+            else
+              echo "mode=bump_and_release" >> "$GITHUB_OUTPUT"
+              echo "explicit_version=${EXPLICIT_VER}" >> "$GITHUB_OUTPUT"
+              echo "bump_type=${BUMP_TYPE}" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]] && [[ "${{ inputs.force_bump }}" == "true" ]]; then
+            echo "Force bump requested via workflow_dispatch."
+            echo "mode=bump_and_release" >> "$GITHUB_OUTPUT"
+            echo "explicit_version=" >> "$GITHUB_OUTPUT"
+            echo "bump_type=${BUMP_TYPE}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ -n "$HEAD_TAGS" ]]; then
+            FIRST_TAG=$(echo "$HEAD_TAGS" | head -n 1)
+            echo "HEAD already tagged as ${FIRST_TAG}; verifying release only."
+            echo "mode=release_only" >> "$GITHUB_OUTPUT"
+            echo "tag=${FIRST_TAG}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "$LAST_MSG" == *"[skip release]"* ]]; then
+            echo "Commit message requests [skip release]; skipping."
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! git ls-remote --tags origin "refs/tags/${PLUGIN_TAG}" | grep -q "${PLUGIN_TAG}"; then
+            echo "Manifest version ${PLUGIN_VERSION} is untagged; creating tag ${PLUGIN_TAG} on HEAD."
+            echo "mode=tag_and_release" >> "$GITHUB_OUTPUT"
+            echo "tag=${PLUGIN_TAG}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "${{ github.actor }}" == "github-actions[bot]" ]] && [[ "$LAST_MSG" == release:* ]]; then
+            echo "Bot release commit detected; skipping duplicate bump."
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Current manifest version ${PLUGIN_VERSION} (${PLUGIN_TAG}) is already released. Auto-bumping next version..."
+          echo "mode=bump_and_release" >> "$GITHUB_OUTPUT"
+          echo "explicit_version=" >> "$GITHUB_OUTPUT"
+          echo "bump_type=${BUMP_TYPE}" >> "$GITHUB_OUTPUT"
+
+      - name: Auto-bump manifests, commit, tag and push
+        id: bump
+        if: steps.plan.outputs.mode == 'bump_and_release'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.get_tag.outputs.tag }}"
-          if git rev-parse "$TAG" >/dev/null 2>&1; then
-            echo "Tag $TAG already exists locally."
-          elif git ls-remote --tags origin "refs/tags/$TAG" | grep -q "$TAG"; then
-            echo "Tag $TAG already exists on remote."
-          else
-            echo "Creating and pushing tag $TAG..."
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git tag -a "$TAG" -m "Release $TAG"
-            git push origin "$TAG"
+          LAST_SUBJECT=$(git log -1 --pretty=%s)
+          ARGS=(--manifests-only --type "${{ steps.plan.outputs.bump_type }}" --github-output)
+          if [[ -n "${{ steps.plan.outputs.explicit_version }}" ]]; then
+            ARGS+=(--version "${{ steps.plan.outputs.explicit_version }}")
           fi
+
+          node scripts/bump_version.mjs "${ARGS[@]}"
+          NEW_VERSION=$(node -e "console.log(JSON.parse(require('fs').readFileSync('plugin.json','utf8')).version)")
+          TAG="v${NEW_VERSION}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add \
+            plugin.json \
+            plugins/manifest.json \
+            .claude-plugin/plugin.json \
+            .codex-plugin/plugin.json \
+            .claude-plugin/marketplace.json \
+            plugins/doubao/manifest.json \
+            plugins/doubao/openapi.json \
+            package.json
+          git commit -m "release: ${TAG} - ${LAST_SUBJECT}"
+          git tag -a "${TAG}" -m "Release ${TAG}"
+          git push origin "HEAD:main" "refs/tags/${TAG}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push tag on HEAD
+        if: steps.plan.outputs.mode == 'tag_and_release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.plan.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "refs/tags/$TAG"
 
       - name: Create or verify GitHub Release
+        if: steps.plan.outputs.mode != 'skip'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.get_tag.outputs.tag }}"
+          TAG="${{ steps.bump.outputs.tag || steps.plan.outputs.tag }}"
+          if [[ -z "$TAG" ]]; then
+            echo "No release tag resolved; skipping."
+            exit 0
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "GitHub Release $TAG already exists."
           else
