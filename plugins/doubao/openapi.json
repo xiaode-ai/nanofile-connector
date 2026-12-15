@@ -3,7 +3,7 @@
   "info": {
     "title": "NanoFile 本地文件管理与极速搜索插件 (字节跳动 豆包 & 扣子)",
     "description": "专为字节跳动豆包 (Doubao) 与扣子 (Coze) 智能体打造的高性能本地 Windows 文件管理、毫秒级极速搜索与标签工具插件。",
-    "version": "1.0.9"
+    "version": "1.0.10"
   },
   "servers": [
     {
