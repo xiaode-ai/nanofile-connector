@@ -232,7 +232,7 @@ Copy-Item .\nanofile-cli.exe "$env:LOCALAPPDATA\Microsoft\WindowsApps\"
 每次代码修改与发布，统一执行：
 
 ```bash
-# 自动递增版本号 (0-999 进位制)、更新所有清单、提交 Git、打本地 Tag、推送分支与云端 Tag、并自动创建 GitHub Release
+# 自动递增版本号 (0-99 进位制)、更新所有清单、提交 Git、打本地 Tag、推送分支与云端 Tag、并自动创建 GitHub Release
 npm run release "feat: your commit message"
 # 或直接调用：
 node scripts/bump_version.mjs "feat: your commit message"
@@ -244,7 +244,7 @@ node scripts/bump_version.mjs "feat: your commit message"
 3. **本地 Git Tag 创建**：自动打上 `v<version>` 标签；
 4. **云端 Git 同步**：同步推送到 `origin main` 与 `origin v<version>`；
 5. **GitHub Release 创建**：调用 `gh release create` 自动创建云端 Release；
-6. **GitHub Actions 兜底保障**：云端配置了 [`.github/workflows/release.yml`](.github/workflows/release.yml)，对所有推送到 `main` 分支的提交自动核验并确保 Release 与 Tag 完备同步。
+6. **GitHub Actions 自动发布保障**：云端配置了 [`.github/workflows/release.yml`](.github/workflows/release.yml)，直接向 `main` 推送提交时若未手动改号或打标，会自动按 0-99 进位制递增版本号、提交清单、打标签并创建 Release。
 
 ---
 

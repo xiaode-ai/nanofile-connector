@@ -110,10 +110,10 @@ export function maxSemver(...versions) {
 }
 
 /**
- * 0-999 进位升级版本号:
+ * 0-99 进位升级版本号:
  * 规则：major.minor.patch
- * patch 从 0 累加到 999；满 1000 时向 minor 进位，patch 归 0；
- * minor 从 0 累加到 999；满 1000 时向 major 进位，minor 归 0。
+ * patch 从 0 累加到 99；满 100 时向 minor 进位，patch 归 0；
+ * minor 从 0 累加到 99；满 100 时向 major 进位，minor 归 0。
  */
 export function bumpVersion(currentVersion, bumpType = "patch") {
   const parsed = parseSemver(currentVersion);
@@ -128,16 +128,16 @@ export function bumpVersion(currentVersion, bumpType = "patch") {
   } else if (bumpType === "minor") {
     patch = 0;
     minor += 1;
-    if (minor > 999) {
+    if (minor > 99) {
       minor = 0;
       major += 1;
     }
   } else {
     patch += 1;
-    if (patch > 999) {
+    if (patch > 99) {
       patch = 0;
       minor += 1;
-      if (minor > 999) {
+      if (minor > 99) {
         minor = 0;
         major += 1;
       }
