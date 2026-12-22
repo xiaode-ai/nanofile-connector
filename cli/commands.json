@@ -95,7 +95,7 @@
     {
       "name": "outline",
       "alias": "catalog, toc",
-      "description": "Extract file preview catalog/outline & Markdown note catalog fields (frontmatter, relations, backlinks, links, footnotes)",
+      "description": "Extract file preview catalog/outline & Markdown/code note catalog fields (frontmatter, relations, backlinks, links, footnotes)",
       "usage": "nf outline <path> [--section <all|outline|frontmatter|relations|backlinks|links|footnotes>] [--backlink-dir <dir>] [--format <both|json|markdown>] [--json]",
       "options": [
         {
@@ -105,7 +105,7 @@
         },
         {
           "name": "--backlink-dir <dir>",
-          "description": "Additional folder path(s) to scan for Markdown backlinks",
+          "description": "Additional folder path(s) to scan for balanced Markdown and code backlinks",
           "type": "string"
         },
         {
@@ -337,7 +337,7 @@
     {
       "name": "meta",
       "alias": "metadata",
-      "description": "Retrieve unified or selective file/media/3D/document metadata",
+      "description": "Retrieve unified or selective file/media/3D/document/insights metadata (48 fields incl. open_with, relations, backlinks, external_links, footnotes)",
       "options": [
         {
           "name": "--media",
@@ -346,12 +346,12 @@
         },
         {
           "name": "--field",
-          "description": "Fetch a single specific property field independently",
+          "description": "Fetch a single specific property field independently (supports aliases default_app, links)",
           "type": "string"
         },
         {
           "name": "--fields",
-          "description": "Comma-separated list of fields or group aliases",
+          "description": "Comma-separated list of fields or group aliases (incl. insights)",
           "type": "string"
         },
         {
@@ -369,7 +369,7 @@
     {
       "name": "prop",
       "alias": "props",
-      "description": "Inspect or update individual or unified item properties",
+      "description": "Inspect or update individual or unified item properties (incl. open_with, relations, backlinks, external_links, footnotes)",
       "subcommands": [
         "get",
         "all",

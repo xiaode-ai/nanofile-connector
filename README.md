@@ -52,7 +52,7 @@ nanofile-connector/
 │   ├── archives/SKILL.md     # 4. 归档读写 (ZIP 打包、多格式批量解压、ZIP 追加条目)
 │   ├── cloud/SKILL.md        # 5. 云盘与文件库 (按需下载、固定/释空、容量统计、Windows 文件库成员管理)
 │   ├── tags/SKILL.md         # 6. 标签读写 (列表、查询、覆盖设置、部分移除、重命名与彻底删除)
-│   ├── metadata/SKILL.md     # 7. 属性读写 (43 项属性全量/按字段读取、音视频文档 3D 详情与可写属性更新)
+│   ├── metadata/SKILL.md     # 7. 属性读写 (48 项属性全量/按字段读取，含打开方式、关联/反链/外链、音视频文档 3D 详情)
 │   ├── apps/SKILL.md         # 8. 应用与系统模板 (应用搜索、启动、卸载、候选关联应用与新建文档模板)
 │   └── favorites/SKILL.md    # 9. 收藏夹读写 (快速访问书签获取、添加、移除)
 ├── .claude-plugin/           # 📦 Claude Code 官方插件与市场规范

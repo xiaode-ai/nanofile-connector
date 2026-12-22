@@ -31,7 +31,7 @@ parameters:
     human_description:
       en_US: "Optional comma-separated property fields or group aliases (e.g. accessed_at,is_hidden,tags,cloud_state). Leave empty for all properties."
       zh_Hans: "可选的逗号分隔属性字段或分组别名，留空返回全部适用属性。"
-    llm_description: "Optional comma-separated property fields or group names (basic, flags, timestamps, dir_stats, tags, cloud, shortcut, media, text, model3d, frontmatter, app, all)."
+    llm_description: "Optional comma-separated property fields or group names (basic, flags, timestamps, dir_stats, tags, cloud, shortcut, media, text, model3d, frontmatter, insights, app, all)."
   - name: include_dir_stats
     type: boolean
     required: false

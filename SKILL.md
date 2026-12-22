@@ -117,7 +117,7 @@ nf tools --json
 - `open_file`：使用默认程序或指定应用打开本地、远程、压缩包内或便携设备文件。
 - `get_file_default_app`：读取扩展名或文件的默认打开程序。
 - `set_file_default_app`：设置扩展名的默认打开程序。
-- `get_file_outline`：抽取文件预览目录与笔记扩展字段（PDF 书签、Word 标题、PPT 大纲、电子书章节、源码结构，以及 Markdown 笔记的 `frontmatter`、`relations` 正向关联、`backlinks` 反向链接、`external_links` 外链与 `footnotes` 脚注；支持 `sections` 单字段查询与 `backlink_dirs` 扫描范围）。
+- `get_file_outline`：抽取文件预览目录与关联扩展字段（PDF 书签、Word 标题、PPT 大纲、电子书章节、源码结构，以及 Markdown 笔记与代码文件的 `relations` 本地关联、`backlinks` 跨笔记与代码均衡反向关联、`external_links` 外部链接，笔记另含 `frontmatter` 与 `footnotes`；支持 `sections` 单字段查询与 `backlink_dirs` 扫描范围）。
 
 ### 3. 文件夹读写 (`skills/folders`)
 
@@ -141,7 +141,7 @@ nf tools --json
 ### 5. 属性读写 (`skills/metadata`)
 
 - `get_item_metadata`：统一属性接口，默认返回全部适用属性（支持 `fields` 按需筛选单字段/分组与 `include_dir_stats` 控制目录递归）。
-- `get_item_property`：独立单字段属性接口，按精确字段名直接获取任意单个属性（覆盖访问时间、隐藏/系统标志、标签、云盘状态与占用、快捷方式、媒体、3D 几何、Frontmatter 等）。
+- `get_item_property`：独立单字段属性接口，按精确字段名直接获取任意单个属性（覆盖访问时间、隐藏/系统标志、标签、云盘状态与占用、快捷方式、默认打开方式 `open_with`、媒体、3D 几何、Frontmatter、`relations`、`backlinks`、`external_links`、`footnotes` 等 48 项字段）。
 - `get_media_metadata`：提取媒体、办公文档、文本度量、3D 模型几何与文档 Frontmatter 扩展属性（支持 `fields` 筛选）。
 - `set_item_properties`：修改可写属性（`is_readonly`、`is_hidden`、`tags`、`shortcut_target`）。
 

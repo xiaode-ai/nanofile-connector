@@ -31,7 +31,7 @@ parameters:
     human_description:
       en_US: "Comma-separated: all, outline, frontmatter, relations, backlinks, links, footnotes."
       zh_Hans: "可选逗号分隔字段（all、outline、frontmatter、relations、backlinks、links、footnotes）。"
-    llm_description: "Optional filter for note catalog sections (e.g. 'backlinks', 'relations,footnotes', or 'all')."
+    llm_description: "Optional filter for note and code catalog sections (e.g. 'backlinks', 'relations,links', or 'all')."
   - name: format
     type: select
     required: false

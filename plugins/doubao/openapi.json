@@ -339,7 +339,7 @@
       "post": {
         "operationId": "get_item_metadata",
         "summary": "获取文件或文件夹详细元数据",
-        "description": "获取指定路径的文件属性、创建/修改时间，文件夹包含递归大小与项目统计。",
+        "description": "获取指定路径的 48 项统一文件属性（含创建/修改/访问时间、默认打开方式、本地关联、反向关联、外部链接与脚注），文件夹包含递归大小与项目统计。",
         "requestBody": {
           "required": true,
           "content": {
@@ -359,7 +359,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "可选按需返回的属性字段列表或分组别名（省略时返回全量适用属性）"
+                    "description": "可选按需返回的属性字段列表或分组别名（含 insights 分组；省略时返回全量适用属性）"
                   },
                   "include_dir_stats": {
                     "type": "boolean",
@@ -388,7 +388,7 @@
       "post": {
         "operationId": "get_item_property",
         "summary": "独立读取单个属性字段",
-        "description": "按精确字段名独立获取访问时间、隐藏属性、云盘占用、快捷方式、媒体、3D 模型几何或 Frontmatter 等单项属性。",
+        "description": "按精确字段名独立获取访问时间、隐藏属性、默认打开方式（open_with/default_app）、云盘占用、快捷方式、媒体、3D 模型几何、Frontmatter、本地关联（relations）、反向关联（backlinks）、外部链接（external_links/links）或脚注（footnotes）等 48 项单项属性。",
         "requestBody": {
           "required": true,
           "content": {
@@ -647,14 +647,14 @@
                         "footnotes"
                       ]
                     },
-                    "description": "按需提取大纲、YAML头信息、正向关联、反向链接、外链或脚注"
+                    "description": "按需提取大纲、YAML头信息、正向关联、均衡笔记与代码反向链接、外链或脚注（支持 Markdown 与源码）"
                   },
                   "backlink_dirs": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "description": "附加反向链接扫描目录"
+                    "description": "附加反向链接扫描目录（同时覆盖 Markdown 笔记与源码文件）"
                   }
                 }
               }

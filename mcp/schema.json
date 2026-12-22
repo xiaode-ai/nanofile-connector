@@ -304,7 +304,7 @@
       "name": "set_file_default_app"
     },
     {
-      "description": "Extract the preview catalog / outline / table of contents for a document or source file: PDF bookmarks, Word (DOCX/DOC/ODT/RTF) headings, PPTX/PPT/ODP slide titles & outlines, EPUB/MOBI/AZW3 chapters, Code/Config anchors, and full Markdown note catalog sections (outline headings, YAML frontmatter, local/wikilink/embed relations, sibling backlinks, external links, and footnote citations) across local, remote VFS, WPD, or archive inner files.",
+      "description": "Extract the preview catalog / outline / table of contents for a document or source file: PDF bookmarks, Word (DOCX/DOC/ODT/RTF) headings, PPTX/PPT/ODP slide titles & outlines, EPUB/MOBI/AZW3 chapters, Code/Config anchors, and relations/backlinks/external links across Markdown notes and source code files (plus YAML frontmatter and footnotes for notes) across local, remote VFS, WPD, or archive inner files.",
       "inputSchema": {
         "properties": {
           "backlink_dirs": {
@@ -877,11 +877,11 @@
       "name": "remove_item_tags"
     },
     {
-      "description": "Unified attribute reader for a file or folder. Returns all applicable properties by default (identity, flags, timestamps, directory stats, tags, cloud status, occupied size, shortcut, media, text metrics, 3D model geometry, document frontmatter, and app details) or a requested subset via 'fields'.",
+      "description": "Unified attribute reader for a file or folder. Returns all applicable properties by default (identity, flags, timestamps, directory stats, tags, cloud status, occupied size, shortcut, default open-with app, media, text metrics, 3D model geometry, document frontmatter, local relations, backlinks across notes and code, external links, footnotes, and app details) or a requested subset via 'fields'.",
       "inputSchema": {
         "properties": {
           "fields": {
-            "description": "Optional list of individual property fields or group aliases ('all', 'basic', 'flags', 'timestamps', 'dir_stats', 'tags', 'cloud', 'shortcut', 'media', 'text', 'model3d', 'frontmatter', 'app'). Omit for all applicable properties.",
+            "description": "Optional list of individual property fields or group aliases ('all', 'basic', 'flags', 'timestamps', 'dir_stats', 'tags', 'cloud', 'shortcut', 'media', 'text', 'model3d', 'frontmatter', 'insights', 'app'). Omit for all applicable properties.",
             "items": {
               "type": "string"
             },
@@ -952,6 +952,11 @@
               "model3d_vertex_count",
               "model3d_triangle_count",
               "frontmatter",
+              "open_with",
+              "relations",
+              "backlinks",
+              "external_links",
+              "footnotes",
               "app_info"
             ],
             "type": "string"

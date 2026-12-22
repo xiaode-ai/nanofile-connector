@@ -8,7 +8,7 @@ description:
   human:
     en_US: "Read a single specific property field independently for a file or folder."
     zh_Hans: "独立读取文件或目录的单个指定属性字段，无需触发全量或目录递归扫描。"
-  llm: "Independently read one specific property field (e.g. accessed_at, is_hidden, cloud_state, occupied_size, shortcut_target, width, model3d_vertex_count, frontmatter) for a path."
+  llm: "Independently read one specific property field (e.g. accessed_at, is_hidden, cloud_state, occupied_size, shortcut_target, open_with, width, model3d_vertex_count, frontmatter, relations, backlinks, external_links, footnotes) for a path."
 parameters:
   - name: path
     type: string
@@ -29,6 +29,6 @@ parameters:
       en_US: Property Field
       zh_Hans: 属性字段名
     human_description:
-      en_US: "Canonical field name (e.g. accessed_at, is_hidden, tags, cloud_state, occupied_size, shortcut, width, model3d_vertex_count, frontmatter)."
-      zh_Hans: "标准属性字段名（如 accessed_at、is_hidden、tags、cloud_state、occupied_size、shortcut、width、model3d_vertex_count、frontmatter）。"
+      en_US: "Canonical field name (e.g. accessed_at, is_hidden, tags, cloud_state, occupied_size, shortcut, open_with, width, model3d_vertex_count, frontmatter, relations, backlinks, external_links, footnotes)."
+      zh_Hans: "标准属性字段名（如 accessed_at、is_hidden、tags、cloud_state、occupied_size、shortcut、open_with、width、model3d_vertex_count、frontmatter、relations、backlinks、external_links、footnotes）。"
     llm_description: "The exact property field name to retrieve independently."

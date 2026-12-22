@@ -52,7 +52,8 @@
 | `nf locations` | `nf drives` / `nf disks` | 发现所有驱动器与虚拟位置 | `nf locations --json
 nf tree D:\Project --no-noise --dirs-only
 nf outline D:\Docs\spec.pdf --json
-nf outline D:\Notes\arch.md --section backlinks,relations --json` / `nf locations cloud`     |
+nf outline D:\Notes\arch.md --section backlinks,relations --json
+nf outline D:\Project\app.ts --section relations,backlinks,links --json` / `nf locations cloud`     |
 | `nf tree`      | `nf folder-tree`         | 生成文件夹/压缩包预览目录树 | `nf tree D:\Project --no-noise --depth 2`       |
 | `nf outline`   | `nf catalog` / `nf toc`  | 提取文件预览目录与文档大纲 | `nf outline D:\Docs\spec.pdf`                  |
 | `nf ls`      | `nf list`       | 浏览任意物理/远程/虚拟目录 | `nf ls "desktop://" --limit 20` / `nf ls "a.zip"` |
@@ -127,17 +128,20 @@ nf locations --json
 nf tree D:\Project --no-noise --dirs-only
 nf outline D:\Docs\spec.pdf --json
 nf outline D:\Notes\arch.md --section backlinks,relations --json
+nf outline D:\Project\app.ts --section relations,backlinks,links --json
 ```
 
 ### 3.3 元数据与多媒体探针
 
 ```bash
-# 获取文件全量统一属性或按字段组合裁剪
+# 获取文件全量统一属性或按字段/分组组合裁剪（共 48 项，含 insights 分组）
 nf meta "D:\document.docx" --json
-nf meta "D:\document.docx" --fields accessed_at,is_hidden,tags --json
+nf meta "D:\document.docx" --fields accessed_at,is_hidden,tags,open_with --json
+nf meta "D:\Project\app.ts" --fields insights --json
 
 # 独立查询单个属性字段或修改可写属性
 nf prop get "D:\model.obj" model3d_vertex_count --json
+nf prop get "D:\Project\app.ts" backlinks --json
 nf prop set "D:\draft.txt" --hidden true --readonly false --json
 
 # 获取音视频与多媒体深度元数据（JSON 格式）

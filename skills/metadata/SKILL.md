@@ -1,6 +1,6 @@
 ---
 name: nanofile-metadata
-description: Inspect or update all file and folder properties uniformly or per-field, including timestamps (created/modified/accessed), hidden/readonly/system flags, recursive folder stats, tags, cloud status & occupied size, shortcut targets, media/document details, text metrics, 3D model geometry, frontmatter, and app metadata.
+description: Inspect or update all file and folder properties uniformly or per-field, including timestamps (created/modified/accessed), hidden/readonly/system flags, recursive folder stats, tags, cloud status & occupied size, shortcut targets, default open-with app, media/document details, text metrics, 3D model geometry, frontmatter, local relations, backlinks across notes and code, external links, footnotes, and app metadata.
 ---
 
 # NanoFile 属性读写技能 (Property Inspection & Management)
@@ -20,8 +20,9 @@ description: Inspect or update all file and folder properties uniformly or per-f
 }
 ```
 
-- **可用分组别名**：`all`、`basic`、`flags`、`timestamps`、`dir_stats`、`tags`、`cloud`、`shortcut`、`media`、`text`、`model3d`、`frontmatter`、`app`
-- **常用单字段**：`name`、`path`、`location`、`extension`、`item_type`、`is_dir`、`is_file`、`is_symlink`、`is_app`、`size_bytes`、`is_readonly`、`is_hidden`、`is_system`、`is_archive`、`created_at`、`modified_at`、`accessed_at`、`item_count`、`file_count`、`dir_count`、`tags`、`is_cloud_item`、`cloud_state`、`occupied_size`、`shortcut`、`shortcut_target`、`media_details`、`width`、`height`、`aspect_ratio`、`duration`、`bitrate`、`frame_rate`、`page_count`、`char_count`、`line_count`、`text_details`、`model3d_details`、`model3d_dimensions`、`model3d_vertex_count`、`model3d_triangle_count`、`frontmatter`、`app_info`
+- **可用分组别名**：`all`、`basic`、`flags`、`timestamps`、`dir_stats`、`tags`、`cloud`、`shortcut`、`media`、`text`、`model3d`、`frontmatter`、`insights`、`app`
+- **常用单字段**：`name`、`path`、`location`、`extension`、`item_type`、`is_dir`、`is_file`、`is_symlink`、`is_app`、`size_bytes`、`is_readonly`、`is_hidden`、`is_system`、`is_archive`、`created_at`、`modified_at`、`accessed_at`、`item_count`、`file_count`、`dir_count`、`tags`、`is_cloud_item`、`cloud_state`、`occupied_size`、`shortcut`、`shortcut_target`、`media_details`、`width`、`height`、`aspect_ratio`、`duration`、`bitrate`、`frame_rate`、`page_count`、`char_count`、`line_count`、`text_details`、`model3d_details`、`model3d_dimensions`、`model3d_vertex_count`、`model3d_triangle_count`、`frontmatter`、`open_with`、`relations`、`backlinks`、`external_links`、`footnotes`、`app_info`
+- **常用别名**：`default_app` → `open_with`、`links` → `external_links`、`size` → `size_bytes`、`parent_path` → `location`
 
 ### 2. `get_item_property`（独立单字段接口）
 
