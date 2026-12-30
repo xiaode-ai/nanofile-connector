@@ -9,11 +9,91 @@
 
 > 🚀 **Official Open Source Repository**: Standard Model Context Protocol (MCP) Server, Modular Agent Skills, Native CLI & Ecosystem Plugins for [NanoFile Desktop](https://apps.microsoft.com/detail/9pgwd50gwcjw).
 
-[中文说明](#-中文说明) | [English Documentation](#-english-documentation)
+[English](#-english) | [中文](#-中文)
 
 ---
 
-## 🇨🇳 中文说明
+## 🌐 English
+
+**NanoFile MCP & Skills** provides the official open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server declarations, modular agent skills, native CLI tools, and ecosystem plugins for the [NanoFile Desktop](https://apps.microsoft.com/detail/9pgwd50gwcjw) app.
+
+### 🌟 Four-Tier Architecture
+
+1. **Plugin Ecosystem (`plugins/`)**: Ready-to-use plugins for Cursor rules, Dify toolsets, Doubao/Coze OpenAPI specifications, Trae, and LangChain toolkits.
+2. **Machine Protocol (`mcp/`)**: Full JSON Schema (`schema.json`) with 32 standard tools for automatic indexing by MCP Registries.
+3. **Native CLI (`cli/`)**: Standalone native Windows CLI binary ([`cli/nf.exe`](cli/nf.exe) / [`cli/nanofile-cli.exe`](cli/nanofile-cli.exe), ~330 KB) for terminal and sub-process execution without interpreter/runtime dependencies (the NanoFile desktop app is still required at runtime).
+4. **Cognitive Skills (`skills/`)**: Natural language guidelines to help LLMs select optimal search modes and safe filesystem actions.
+
+### 📥 1. Installation
+
+Install NanoFile from the Microsoft Store:
+
+- 🛒 **Web**: [Microsoft Store Web Page](https://apps.microsoft.com/detail/9pgwd50gwcjw)
+- ⚡ **Protocol**: `ms-windows-store://pdp/?ProductId=9PGWD50GWCJW`
+
+> The Store package registers a single execution alias, `NanoFile.exe` (case-insensitive), in `%LOCALAPPDATA%\Microsoft\WindowsApps`, so MCP configs can use `nanofile.exe`. The `nf.exe` CLI is **not** included in the Store package and is **not** auto-registered; install it with the one-line command below (see section 3).
+
+> **Next step (optional)**: to use `nf` in any terminal, run once in PowerShell after installing the desktop app:
+>
+> ```powershell
+> irm https://raw.githubusercontent.com/xiaode-ai/nanofile-connector/main/scripts/install.ps1 | iex
+> ```
+
+### ⚙️ 2. MCP Configuration (ServerConfig)
+
+Local STDIO service. No public endpoint required — it relies only on the execution alias `NanoFile.exe` (case-insensitive, written as `nanofile.exe` below) registered by the Microsoft Store installation.
+
+**ServerConfig**
+
+```json
+{
+  "mcpServers": {
+    "nanofile": {
+      "type": "stdio",
+      "command": "nanofile.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+### ⚡ 3. Native CLI Usage (`nf`)
+
+A precompiled single-binary native tool [`nf.exe`](cli/nf.exe) is included under [`cli/`](cli/). It is distributed separately from the Store package and needs the NanoFile desktop app at runtime.
+
+**One-line install (recommended)** — run in PowerShell after installing the desktop app. It downloads `nf.exe` and `nanofile-cli.exe` into `%LOCALAPPDATA%\Programs\NanoFile\bin` and adds that directory to User PATH:
+
+```powershell
+irm https://raw.githubusercontent.com/xiaode-ai/nanofile-connector/main/scripts/install.ps1 | iex
+```
+
+Open a new terminal and verify with `nf version`; `(Get-Command nf).Source` should point to the new bin directory. Re-run the same command to upgrade. The bin directory is prepended to User PATH so the fresh binary wins over any stale `nf.exe` already on PATH. The installer runs only when you invoke it: no background task, no admin rights. Alternatively, copy both binaries from `cli/` into `%LOCALAPPDATA%\Microsoft\WindowsApps\` (already on PATH) manually. The bare `nf` commands below assume either install route is complete; otherwise run `.\nf.exe` from `cli/`.
+
+```bash
+# Instant whole-disk search
+nf search "quarterly_report" --ext pdf --limit 10
+
+# Full-text content search across text, code, Office, and PDF documents
+nf search "quarterly budget" --content --path "D:\Docs" --limit 10
+
+# Read file contents
+nf cat "D:\Projects\config.json"
+
+# List directory contents
+nf ls "D:\Projects" --limit 20
+
+# Safe recycle bin delete
+nf trash "D:\temp.log"
+
+# Direct MCP tool dispatcher
+nf call search_items '{"query":"contract","limit":5}' --json
+```
+
+For full CLI documentation, see [`cli/README.md`](cli/README.md).
+
+---
+
+## 🇨🇳 中文
 
 本项目是 **NanoFile** 官方开源的 **四位一体 AI Agent 连接器与扩展仓库 (NanoFile Connector)**：
 
@@ -54,7 +134,11 @@ nanofile-connector/
 │   ├── tags/SKILL.md         # 6. 标签读写 (列表、查询、覆盖设置、部分移除、重命名与彻底删除)
 │   ├── metadata/SKILL.md     # 7. 属性读写 (48 项属性全量/按字段读取，含打开方式、关联/反链/外链、音视频文档 3D 详情)
 │   ├── apps/SKILL.md         # 8. 应用与系统模板 (应用搜索、启动、卸载、候选关联应用与新建文档模板)
-│   └── favorites/SKILL.md    # 9. 收藏夹读写 (快速访问书签获取、添加、移除)
+│   ├── favorites/SKILL.md    # 9. 收藏夹读写 (快速访问书签获取、添加、移除)
+│   └── markdown/             # 📝 笔记标准声明 (非工具域，无新增 MCP Tool)
+│       ├── SKILL.md          # 支持的 Markdown 语法与扩展格式标准说明
+│       ├── markdown_example_en.md    # 英文笔记示例
+│       └── markdown_example_zh_cn.md # 中文笔记示例
 ├── .claude-plugin/           # 📦 Claude Code 官方插件与市场规范
 ├── .codex-plugin/            # 📦 OpenAI Codex 插件清单
 ├── .agents/                  # 📦 通用 Agent 插件市场定义
@@ -99,6 +183,8 @@ nanofile-connector/
 | **7** | **属性读写** | [`skills/metadata`](skills/metadata/SKILL.md) | `get_item_metadata` / `get_item_property` / `get_media_metadata` / `set_item_properties` | 4 |
 | **8** | **应用与模板** | [`skills/apps`](skills/apps/SKILL.md) | `search_apps` / `launch_app` / `uninstall_app` / `get_associated_apps` / `get_shell_new_templates` | 5 |
 | **9** | **收藏夹读写** | [`skills/favorites`](skills/favorites/SKILL.md) | `get_favorites` / `add_favorite` / `remove_favorite` | 3 |
+
+> 📝 **附加规范技能**：[`skills/markdown`](skills/markdown/SKILL.md)（附中英文笔记示例 [`markdown_example_en.md`](skills/markdown/markdown_example_en.md) / [`markdown_example_zh_cn.md`](skills/markdown/markdown_example_zh_cn.md)）声明 NanoFile 支持的 Markdown 语法与扩展格式标准，不新增工具数量。
 
 ---
 
@@ -245,86 +331,6 @@ node scripts/bump_version.mjs "feat: your commit message"
 4. **云端 Git 同步**：同步推送到 `origin main` 与 `origin v<version>`；
 5. **GitHub Release 创建**：调用 `gh release create` 自动创建云端 Release；
 6. **GitHub Actions 自动发布保障**：云端配置了 [`.github/workflows/release.yml`](.github/workflows/release.yml)，直接向 `main` 推送提交时若未手动改号或打标，会自动按 0-99 进位制递增版本号、提交清单、打标签并创建 Release。
-
----
-
-## 🌐 English Documentation
-
-**NanoFile MCP & Skills** provides the official open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server declarations, modular agent skills, native CLI tools, and ecosystem plugins for the [NanoFile Desktop](https://apps.microsoft.com/detail/9pgwd50gwcjw) app.
-
-### 🌟 Four-Tier Architecture
-
-1. **Plugin Ecosystem (`plugins/`)**: Ready-to-use plugins for Cursor rules, Dify toolsets, Doubao/Coze OpenAPI specifications, Trae, and LangChain toolkits.
-2. **Machine Protocol (`mcp/`)**: Full JSON Schema (`schema.json`) with 32 standard tools for automatic indexing by MCP Registries.
-3. **Native CLI (`cli/`)**: Standalone native Windows CLI binary ([`cli/nf.exe`](cli/nf.exe) / [`cli/nanofile-cli.exe`](cli/nanofile-cli.exe), ~330 KB) for terminal and sub-process execution without interpreter/runtime dependencies (the NanoFile desktop app is still required at runtime).
-4. **Cognitive Skills (`skills/`)**: Natural language guidelines to help LLMs select optimal search modes and safe filesystem actions.
-
-### 📥 1. Installation
-
-Install NanoFile from the Microsoft Store:
-
-- 🛒 **Web**: [Microsoft Store Web Page](https://apps.microsoft.com/detail/9pgwd50gwcjw)
-- ⚡ **Protocol**: `ms-windows-store://pdp/?ProductId=9PGWD50GWCJW`
-
-> The Store package registers a single execution alias, `NanoFile.exe` (case-insensitive), in `%LOCALAPPDATA%\Microsoft\WindowsApps`, so MCP configs can use `nanofile.exe`. The `nf.exe` CLI is **not** included in the Store package and is **not** auto-registered; install it with the one-line command below (see section 3).
-
-> **Next step (optional)**: to use `nf` in any terminal, run once in PowerShell after installing the desktop app:
->
-> ```powershell
-> irm https://raw.githubusercontent.com/xiaode-ai/nanofile-connector/main/scripts/install.ps1 | iex
-> ```
-
-### ⚙️ 2. MCP Configuration (ServerConfig)
-
-Local STDIO service. No public endpoint required — it relies only on the execution alias `NanoFile.exe` (case-insensitive, written as `nanofile.exe` below) registered by the Microsoft Store installation.
-
-**ServerConfig**
-
-```json
-{
-  "mcpServers": {
-    "nanofile": {
-      "type": "stdio",
-      "command": "nanofile.exe",
-      "args": ["--mcp"]
-    }
-  }
-}
-```
-
-### ⚡ 3. Native CLI Usage (`nf`)
-
-A precompiled single-binary native tool [`nf.exe`](cli/nf.exe) is included under [`cli/`](cli/). It is distributed separately from the Store package and needs the NanoFile desktop app at runtime.
-
-**One-line install (recommended)** — run in PowerShell after installing the desktop app. It downloads `nf.exe` and `nanofile-cli.exe` into `%LOCALAPPDATA%\Programs\NanoFile\bin` and adds that directory to User PATH:
-
-```powershell
-irm https://raw.githubusercontent.com/xiaode-ai/nanofile-connector/main/scripts/install.ps1 | iex
-```
-
-Open a new terminal and verify with `nf version`; `(Get-Command nf).Source` should point to the new bin directory. Re-run the same command to upgrade. The bin directory is prepended to User PATH so the fresh binary wins over any stale `nf.exe` already on PATH. The installer runs only when you invoke it: no background task, no admin rights. Alternatively, copy both binaries from `cli/` into `%LOCALAPPDATA%\Microsoft\WindowsApps\` (already on PATH) manually. The bare `nf` commands below assume either install route is complete; otherwise run `.\nf.exe` from `cli/`.
-
-```bash
-# Instant whole-disk search
-nf search "quarterly_report" --ext pdf --limit 10
-
-# Full-text content search across text, code, Office, and PDF documents
-nf search "quarterly budget" --content --path "D:\Docs" --limit 10
-
-# Read file contents
-nf cat "D:\Projects\config.json"
-
-# List directory contents
-nf ls "D:\Projects" --limit 20
-
-# Safe recycle bin delete
-nf trash "D:\temp.log"
-
-# Direct MCP tool dispatcher
-nf call search_items '{"query":"contract","limit":5}' --json
-```
-
-For full CLI documentation, see [`cli/README.md`](cli/README.md).
 
 ---
 

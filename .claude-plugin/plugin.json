@@ -17,7 +17,8 @@
     "skills/tags",
     "skills/metadata",
     "skills/apps",
-    "skills/favorites"
+    "skills/favorites",
+    "skills/markdown"
   ],
   "mcpServers": {
     "nanofile": {

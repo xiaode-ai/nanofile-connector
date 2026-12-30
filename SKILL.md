@@ -26,7 +26,8 @@ nanofile-connector/
 │   ├── tags/        # 4. 标签读写 (6 工具) - 标签列表管理、重命名、删除、单项标签绑定
 │   ├── metadata/    # 5. 属性读写 (4 工具) - 统一全量属性、独立单字段查询、媒体/3D/文档解析与属性修改
 │   ├── apps/        # 6. 应用程序读写 (3 工具) - 系统应用枚举、安全启动、合规卸载
-│   └── favorites/   # 7. 收藏夹读写 (3 工具) - 快速访问与目录收藏管理
+│   ├── favorites/   # 7. 收藏夹读写 (3 工具) - 快速访问与目录收藏管理
+│   └── markdown/    # 规范说明 (无新增工具) - Markdown 笔记格式与扩展标准声明及笔记示例
 ```
 
 |   #   | 能力域           | 专项子技能                                      | 核心工具清单                                                                                                                 | 工具数 |
@@ -38,6 +39,8 @@ nanofile-connector/
 | **5** | **属性读写**     | [`skills/metadata`](skills/metadata/SKILL.md)   | `get_item_metadata`, `get_item_property`, `get_media_metadata`, `set_item_properties`                      |   4    |
 | **6** | **应用程序读写** | [`skills/apps`](skills/apps/SKILL.md)           | `search_apps`, `launch_app`, `uninstall_app`                                                               |   3    |
 | **7** | **收藏夹读写**   | [`skills/favorites`](skills/favorites/SKILL.md) | `get_favorites`, `add_favorite`, `remove_favorite`                                                         |   3    |
+
+> 📝 **附加规范技能**：[`skills/markdown`](skills/markdown/SKILL.md) 声明 NanoFile 支持的 Markdown 笔记语法与扩展格式标准，并附中英文笔记示例 [`markdown_example_en.md`](skills/markdown/markdown_example_en.md) / [`markdown_example_zh_cn.md`](skills/markdown/markdown_example_zh_cn.md)（不新增工具）。
 
 ---
 
